@@ -29,11 +29,12 @@ Bagian 068 telah **didalami ulang** dengan data nyata. Ada satu perubahan arah y
 
 ---
 
-## 1. Ringkasan Lima Kandidat
+## 1. Ringkasan Kandidat
 
 | ID | Esensi | Biaya estimasi | Vonis | Validator utama | Warisan pola dari `pkmKC.txt` |
 |---|---|---|---|---|---|
-| `IDEA-068` | Dinamometer genggam untuk skrining sarkopenia | ± Rp 1,26 jt | **Sangat bisa** | Beban mati (traceable) + test-retest | baris 12 SPORTIFY; baris 13 |
+| `IDEA-073` | Stasiun skrining tiga komponen AWGS | ± Rp 2,12 jt | **Lebih kuat untuk PKM-KC** | Beban mati + video 60 fps | baris 12 SPORTIFY; baris 13 |
+| `IDEA-068` | Dinamometer genggam untuk skrining sarkopenia | ± Rp 1,26 jt | **Aman untuk TA**, tipis untuk PKM-KC | Beban mati (traceable) + test-retest | baris 12 SPORTIFY; baris 13 |
 | `IDEA-069` | Spirometer portabel FEV1/FVC | ± Rp 1,51 jt | **Bisa, dengan syarat** | Kalibrasi volumetrik gravimetri | baris 100 NEUMASCOPE; baris 60 |
 | `IDEA-070` | Alat uji tarik mini untuk spesimen cetak 3D | ± Rp 2,24 jt | **Bisa, dengan syarat** | Beban mati + UTM pembanding | baris 13 (paling langsung) |
 | `IDEA-071` | Klorofilmeter optik dua panjang gelombang | ± Rp 1,51 jt | **Bisa, risiko sedang** | Spektrofotometer lab | baris 66 CERCO-SMART; baris 123 |
@@ -570,6 +571,71 @@ Masih di bawah plafon Rp 3 juta, dan **setiap item < Rp 1.000.000** (sesuai atur
 - Tetap bukan alat diagnostik; hanya menjalankan uji sesuai kriteria.
 
 **Vonis:** **ini kandidat PKM-KC yang lebih kuat daripada `IDEA-068`**, karena novelty-nya jelas dan tidak bertabrakan dengan produk murah yang sudah ada. Untuk skripsi, `IDEA-068` lebih aman karena ruang lingkupnya lebih sempit.
+
+---
+
+### 7.0b Uji Ulang Kritis: Apakah "Belum Ada" Itu Benar? (Saya Salah Sebagian)
+
+Pengguna bertanya: *"kenapa harus IDEA-073? memang sebelumnya tidak ada benar-benar?"* Saya telusuri, dan **klaim saya sebelumnya terlalu kuat.** Ini koreksinya.
+
+**Klaim lama saya (SALAH jika dibiarkan):** "tidak ada produk komersial yang menggabungkan ketiganya."
+
+**Fakta dari pencarian:** sistem instrumentasi untuk uji berdiri-duduk **sudah ada dan sudah tervalidasi**:
+
+| Yang sudah ada | Bukti | Batasannya |
+|---|---|---|
+| Kamera kedalaman (depth camera) untuk FTSS otomatis | Validitas konkuren **r = 0,813** vs terapis tersamar; reliabilitas baik–sangat baik (DOI `10.1177/09287329261445778`) | Butuh laptop + kamera + operator; bukan untuk posyandu |
+| Markerless motion capture 2D RGB untuk skor otomatis (termasuk 5× sit-to-stand) | ICC **0,781–0,972** (DOI `10.3791/73504`) | Butuh kamera + komputasi |
+| Platform instrumentasi multi-modal (keseimbangan, gait, sit-to-stand, reaction time) | 83 lansia komunitas (DOI `10.3390/geriatrics11060158`) | Perangkat riset, mahal |
+| Estimasi torsi sendi kamera (MAISE) | Berkorelasi dengan grip, gait speed, chair-stand time (DOI `10.1186/s12984-026-01962-3`) | Pasif, riset |
+| IMU untuk transisi postural | Tinjauan 35 studi (DOI `10.3390/s26216808`) | Protokol belum terstandar |
+
+**Kesimpulan koreksi:** yang **belum** ada bukanlah "perangkat yang menjalankan tiga uji", melainkan **perangkat tiga-uji yang (a) tanpa kamera, (b) tanpa laptop, (c) berbiaya di bawah ~Rp 2,5 juta, (d) dioperasikan kader tanpa pelatihan panjang, dan (e) tervalidasi khusus terhadap protokol AWGS 2019.** Itu **lebih sempit** daripada yang saya klaim. Saya harus mengakuinya.
+
+---
+
+### 7.0c Akar Masalah Sesungguhnya: Perangkat Bukan Hambatan Utama
+
+Ini bagian terpenting, dan **melemahkan kedua ide sekaligus**.
+
+**Rantai masalah yang sebenarnya, dengan bukti:**
+
+1. **Sarkopenia underdiagnosis** — prevalensi tinggi (51,1%, 45,5%, 41,4%) tetapi tidak terdeteksi.
+2. **Rekomendasi skrining sudah ada** — AWGS 2019 menyediakan algoritma komunitas dengan tiga uji.
+3. **Kepatuhan dokter rendah** — survei 353 dokter: hanya **39,1%** mau melakukan skrining sarkopenia meskipun rekomendasinya kuat. Hambatan yang dilaporkan: **biaya dan kurangnya pengetahuan** (DOI `10.47895/amp.v60i15.13689`).
+4. **Hambatan sistemik teridentifikasi** — alat, pembiayaan, tenaga kerja, budaya, kepatuhan (DOI `10.3389/fpubh.2026.1913349`).
+5. **Di posyandu** — hanya tensimeter, timbangan, pengukur tinggi; kader bukan tenaga kesehatan terlatih.
+
+**Implikasi yang harus diterima:**
+
+> **Hambatan terbesar adalah pengetahuan dan alur kerja, bukan ketiadaan alat.** Menambah satu alat baru **tidak menyelesaikan** hambatan "kurang pengetahuan" — dan hambatan itu dilaporkan sebagai salah satu dari dua hambatan utama.
+
+Inilah kelemahan fundamental `IDEA-068` **dan** `IDEA-073`: keduanya menjawab hambatan yang **bukan** hambatan nomor satu. Sebuah alat baru hanya bermakna jika **alat itu sendiri mengurangi beban pengetahuan** — yaitu jika ia mengeluarkan keputusan, bukan angka mentah.
+
+**Satu-satunya framing yang masih bisa dipertahankan untuk `IDEA-073`:**
+
+> Alat bukan menjual "sensor", melainkan **menjual keputusan**. Kader tidak perlu tahu ambang 28 kg atau 12 detik — alat yang memutuskan "perlu rujukan / tidak" dan mencetak alasannya. Ditambah **waktu terukur otomatis** yang menghilangkan variabilitas stopwatch manusia, dan **tanpa kamera** sehingga diterima di posyandu (privasi lansia).
+
+Dengan framing itu, `IDEA-073` menyentuh **dua** hambatan (alat **dan** pengetahuan), sementara `IDEA-068` hanya menyentuh satu (alat). **Itulah alasan sesungguhnya memilih 073, bukan karena "belum ada".**
+
+---
+
+### 7.0d Jawaban Ringkas: Kenapa 073, dan Apa Akar Masalahnya
+
+**Kenapa 073, bukan 068:**
+- `IDEA-068` = satu besaran (genggaman). Alat murah untuk besaran itu **sudah terbukti akurat** (Camry r=0,97–0,99). Novelty hampir nol.
+- `IDEA-073` = tiga besaran yang **diwajibkan** AWGS, digabung dalam satu alur dengan keputusan otomatis. Novelty lebih tinggi **dan** menyentuh hambatan pengetahuan.
+- `IDEA-073` tetap tidak menyentuh hambatan "kurang pengetahuan" secara penuh — tidak ada alat yang bisa.
+
+**Akar masalah, satu paragraf:**
+
+> Skrining sarkopenia tidak berjalan di Indonesia bukan karena tidak ada alat ukur — alat murah sudah ada dan sudah akurat — melainkan karena **tiga hal sekaligus**: (1) ambang batasnya masih diperdebatkan (28/18 vs 21,15/14,34 kg), (2) **hanya 39,1% dokter mau melakukan skrining**, dengan hambatan utama biaya dan kurangnya pengetahuan, dan (3) di posyandu tidak ada alat, tidak ada waktu, dan kader tidak terlatih menjalankan tiga uji AWGS. Alat baru hanya bernilai bila ia mengurangi **beban pengetahuan** (mengeluarkan keputusan, bukan angka) dan **beban waktu** (mengukur otomatis, bukan stopwatch). Itulah batas yang harus dijawab `IDEA-073`, dan itulah batas yang harus diuji — bukan sekadar "sensor menyala".
+
+**Yang akan menggugurkan 073 secara jujur:**
+- Jika penguji bertanya "apa bedanya dengan depth-camera FTSS yang sudah r=0,813?" dan jawabannya hanya "lebih murah" → gugur (`SOLUTION_FAILURE`, pola `MISTAKE-002`).
+- Jawaban yang bertahan: "tanpa kamera (privasi), tanpa laptop (biaya & operasi), keputusan otomatis (beban pengetahuan), dan kalibrasi lapangan tertelusur." **Empat hal itu harus dibuktikan, bukan diklaim.**
+
+---
 
 ### 7.1 Matriks risiko
 

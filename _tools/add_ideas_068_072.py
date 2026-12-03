@@ -115,14 +115,21 @@ NEW = [
         "Ref_Terkait": "AWGS 2019 (Chen 2020): grip <28/18 kg, 5x chair stand >=12 s, 6 m walk <1,0 m/s",
         "Konteks_Masalah_Kontribusi": (
             "AWGS 2019 mensyaratkan tiga uji fungsional, tetapi posyandu hanya punya tensimeter, timbangan, dan pengukur tinggi; "
-            "ketiga uji itu umumnya tidak dijalankan. Dinamometer murah sudah terbukti akurat (Camry r=0,97-0,99 vs Jamar), "
-            "sehingga novelty bukan pada harga alat, melainkan pada PENGGABUNGAN tiga uji dalam satu stasiun dengan waktu terukur "
-            "otomatis (bukan stopwatch) dan log berstempel waktu."),
+            "ketiga uji umumnya tidak dijalankan. Dinamometer murah sudah terbukti akurat (Camry r=0,97-0,99 vs Jamar), dan "
+            "instrumentasi berdiri-duduk otomatis juga sudah ada (FTSS depth camera r=0,813), sehingga novelty bukan pada sensor, "
+            "melainkan pada: tanpa kamera, tanpa laptop, <~Rp 2,5 jt, dioperasikan kader, dan mengeluarkan KEPUTUSAN rujukan "
+            "(mengurangi beban pengetahuan) alih-alih angka mentah."),
         "Evidence_Log_Terkini": (
             "[Iterasi 0 - DRAFT]: Kandidat alternatif yang lebih kuat untuk PKM-KC. Tiga komponen AWGS dari abstrak Chen 2020 "
             "(DOI 10.1016/j.jamda.2019.12.012). Estimasi komponen Rp 2,12 jt; tiap item < Rp 1 jt (patuh aturan RAB PKM). "
             "Ground truth: beban mati untuk gaya, video 60 fps untuk waktu, meteran untuk jarak. "
-            "Risiko: sensor IR lintasan 6 m rawan salah picu. Belum dievaluasi 4 Tes."),
+            "Risiko: sensor IR lintasan 6 m rawan salah picu. Belum dievaluasi 4 Tes. "
+            "[Iterasi 0 - UJI ULANG KRITIS]: klaim 'belum ada' SALAH SEBAGIAN. Instrumentasi otomatis uji berdiri-duduk sudah "
+            "tervalidasi: depth camera FTSS r=0,813 vs terapis (DOI 10.1177/09287329261445778); markerless 2D RGB ICC 0,781-0,972 "
+            "(DOI 10.3791/73504); platform multi-modal 83 lansia (DOI 10.3390/geriatrics11060158). Celah yang sah hanya: tanpa kamera, "
+            "tanpa laptop, <~Rp 2,5 jt, dioperasikan kader, tervalidasi protokol AWGS 2019. Hambatan utama nyatanya BUKAN perangkat: "
+            "hanya 39,1% dokter mau skrining, hambatan biaya & pengetahuan (DOI 10.47895/amp.v60i15.13689). Framing yang bertahan: "
+            "alat menjual KEPUTUSAN bukan angka (mengurangi beban pengetahuan) + pengukuran waktu otomatis (beban waktu)."),
         "Unblock_Trigger_Reeval_Ref": (
             "Menunggu 4 Tes Kegagalan. Prasyarat: izin etik + subjek lansia; lintasan 6 m datar; beban mati M1/M2; "
             "kamera 60 fps untuk ground truth waktu; verifikasi PDF primer AWGS 2019."),

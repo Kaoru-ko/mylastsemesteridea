@@ -224,5 +224,22 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 * **Perhitungan yang menghubungkan bukti (dapat direproduksi):** 28 − 21,15 = 6,85 kg (selisih ambang pria); 18 − 14,34 = 3,66 kg (wanita); selisih antar-alat 9,44 kg > 6,85 kg. Inilah dasar pernyataan bahwa galat alat dapat melebihi selisih teori.
 * **Judul diperbarui** menjadi menonjolkan lebar pegangan yang dapat disetel + karakterisasi galat (bukan "berbiaya rendah").
 * **Yang masih terbuka:** EWGSOP2, teks ASHT, PDF primer AWGS 2019, dan artikel asli Bland–Altman (1986) belum dibuka — semua ditandai `[verifikasi]`. Tidak ada DOI atau angka yang dikarang.
-* **Detail lengkap:** `KANDIDAT_TA_PKMKC.md` §0b, §2.1–§2.10.
+* **Detail lengkap:** `KANDIDAT_TA_PKMKC.md` §0b, §2.1–§2.11.
+
+---
+
+#### 8. Catatan Sesi 2026-12-03 — Uji Ulang Kritis `IDEA-073` & Akar Masalah Sebenarnya
+* **Pertanyaan pengguna:** "kenapa harus IDEA-073, memang sebelumnya tidak ada?" Hasil penelusuran **membantah klaim saya sendiri** dan dicatat terbuka di `KANDIDAT_TA_PKMKC.md` §7.0b–7.0d.
+* **Koreksi 1 — "belum ada" itu salah sebagian.** Instrumentasi otomatis uji berdiri-duduk **sudah ada dan tervalidasi**:
+  * Kamera kedalaman untuk FTSS otomatis, validitas konkuren **r = 0,813** vs terapis tersamar (DOI `10.1177/09287329261445778`).
+  * Markerless 2D RGB untuk skor otomatis termasuk 5× sit-to-stand, ICC **0,781–0,972** (DOI `10.3791/73504`).
+  * Platform multi-modal instrumentasi 83 lansia komunitas (DOI `10.3390/geriatrics11060158`).
+  * MAISE estimasi torsi sendi dari kamera (DOI `10.1186/s12984-026-01962-3`).
+  * Tinjauan 35 studi IMU transisi postural (DOI `10.3390/s26216808`).
+  * **Yang benar-benar belum ada:** perangkat tiga-uji tanpa kamera, tanpa laptop, < ~Rp 2,5 jt, dioperasikan kader, tervalidasi khusus protokol AWGS 2019. Klaim harus dipersempit ke situ.
+* **Koreksi 2 — hambatan utama BUKAN perangkat.** Survei 353 dokter: hanya **39,1%** mau melakukan skrining sarkopenia meski rekomendasinya kuat; hambatan yang dilaporkan adalah **biaya dan kurangnya pengetahuan** (DOI `10.47895/amp.v60i15.13689`). Hambatan sistemik (alat, pembiayaan, tenaga kerja, budaya, kepatuhan) juga terdokumentasi (DOI `10.3389/fpubh.2026.1913349`).
+* **Konsekuensi:** `IDEA-068` maupun `IDEA-073` **tidak menjawab hambatan nomor satu**. Framing yang masih bertahan untuk `IDEA-073` hanyalah: alat menjual **keputusan**, bukan angka — sehingga ikut mengurangi beban pengetahuan, bukan hanya beban alat.
+* **Akar masalah (rumusan final):** skrining sarkopenia tidak berjalan bukan karena tiada alat, melainkan karena (1) ambang batas masih diperdebatkan, (2) 39,1% dokter mau skrining dengan hambatan biaya & pengetahuan, dan (3) di posyandu tiada alat, tiada waktu, kader tak terlatih untuk tiga uji AWGS.
+* **Wood:** alat baru hanya bernilai bila mengurangi beban pengetahuan (mengeluarkan keputusan) dan beban waktu (mengukur otomatis). Keduanya harus **diuji**, bukan diklaim.
+* **Status tetap `DRAFT`**; belum ada 4 Tes penuh. Ringkasan kandidat di §1 diperbarui (073 masuk, 068 diturunkan vonis untuk PKM-KC).
 
