@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+# Append IDEA-068..072 (TA candidates inspired by the PKM-KC corpus, budget-capped)
+# and regenerate reports. Run from repo root: python -I _tools/add_ideas_068_072.py
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import merge_remote_ideation as m
+
+NEW = [
+    {
+        "IDEA-ID": "IDEA-068",
+        "Tema": "Kesehatan / Geriatri",
+        "Judul": "Rancang Bangun Dinamometer Genggam Digital Terkalibrasi Beban Mati untuk Skrining Massal Sarkopenia pada Lansia di Posyandu",
+        "Status": "DRAFT",
+        "Iterasi": "0/3",
+        "Sync_State": "SYNCED",
+        "Ref_Terkait": "AWGS 2019 (ambang grip, verifikasi); EWGSOP2 (verifikasi); kalibrasi beban mati M1/M2",
+        "Konteks_Masalah_Kontribusi": (
+            "Dinamometer genggam klinis berharga jutaan dan langka di layanan primer, sehingga skrining sarkopenia rutin tidak "
+            "berjalan; alat mekanis murah tanpa bukti kalibrasi tidak dapat dibandingkan antar-pemeriksaan."),
+        "Evidence_Log_Terkini": (
+            "[Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (SPORTIFY baris 12; instrumen lab terjangkau baris 13). "
+            "Estimasi komponen Rp 1,26 jt. Validasi: kalibrasi beban mati + test-retest. Belum dievaluasi 4 Tes."),
+        "Unblock_Trigger_Reeval_Ref": (
+            "Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; teks AWGS 2019 diperoleh; "
+            "anak timbangan kelas M1/M2 tersedia."),
+    },
+    {
+        "IDEA-ID": "IDEA-069",
+        "Tema": "Kesehatan / Fungsi Paru",
+        "Judul": "Rancang Bangun Spirometer Portabel Berbasis Sensor Tekanan Diferensial untuk Pengukuran FEV1, FVC, dan Rasio FEV1/FVC dengan Validasi Volumetrik",
+        "Status": "DRAFT",
+        "Iterasi": "0/3",
+        "Sync_State": "SYNCED",
+        "Ref_Terkait": "ATS/ERS Standardisation of Spirometry (verifikasi); kalibrasi volumetrik syringe",
+        "Konteks_Masalah_Kontribusi": (
+            "Spirometer klinis mahal dan langka di FKTP; alat mandiri murah tidak memenuhi kriteria keberterimaan manuver sehingga "
+            "hasilnya tidak dapat dipakai untuk keputusan."),
+        "Evidence_Log_Terkini": (
+            "[Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (NEUMASCOPE baris 100; skrining napas baris 60). "
+            "Estimasi komponen Rp 1,51 jt. Validasi: kalibrasi volumetrik injeksi udara terukur. "
+            "Batasan dinyatakan: tanpa nilai prediksi populasi Indonesia; TIDAK menegakkan diagnosis. Belum dievaluasi 4 Tes."),
+        "Unblock_Trigger_Reeval_Ref": (
+            "Menunggu 4 Tes Kegagalan. Prasyarat: izin etik; akses spirometer referensi (ideal) atau kesediaan membatasi klaim "
+            "pada akurasi volumetrik; teks ATS/ERS diperoleh."),
+    },
+    {
+        "IDEA-ID": "IDEA-070",
+        "Tema": "Manufaktur / Pengujian Material",
+        "Judul": "Rancang Bangun Alat Uji Tarik Mini Berbiaya Rendah Berbasis Load Cell dan Motor Stepper untuk Karakterisasi Kekuatan Spesimen Cetak 3D",
+        "Status": "DRAFT",
+        "Iterasi": "0/3",
+        "Sync_State": "SYNCED",
+        "Ref_Terkait": "ASTM D638, ASTM D2990, ISO 527 (verifikasi); kalibrasi beban mati",
+        "Konteks_Masalah_Kontribusi": (
+            "UTM berharga ratusan juta sehingga lab kecil/SMK tidak dapat menguji; kualitas cetak 3D dinilai visual, bukan mekanis. "
+            "Pola paling langsung dari judul pkmKC.txt baris 13 (alat karakterisasi polimer terjangkau)."),
+        "Evidence_Log_Terkini": (
+            "[Iterasi 0 - DRAFT]: Kandidat TA. Estimasi komponen Rp 2,24 jt (paling dekat plafon). "
+            "Validasi: beban mati + dial indicator + uji silang UTM sekali. Risiko: kekakuan rangka & backlash leadscrew. "
+            "Belum dievaluasi 4 Tes."),
+        "Unblock_Trigger_Reeval_Ref": (
+            "Menunggu 4 Tes Kegagalan. Prasyarat: akses bengkel/rangka kaku; akses UTM minimal sekali untuk uji silang; "
+            "teks ASTM D638 diperoleh."),
+    },
+    {
+        "IDEA-ID": "IDEA-071",
+        "Tema": "Agrikultur / Sensor Optik",
+        "Judul": "Rancang Bangun Klorofilmeter Optik Dua Panjang Gelombang Berbiaya Rendah dengan Kompensasi Hamburan untuk Estimasi Indeks Klorofil Daun",
+        "Status": "DRAFT",
+        "Iterasi": "0/3",
+        "Sync_State": "SYNCED",
+        "Ref_Terkait": "Metode ekstraksi klorofil (Arnon/DMSO, verifikasi); spektrofotometer lab",
+        "Konteks_Masalah_Kontribusi": (
+            "Penilaian status nitrogen bergantung pada warna daun (subjektif) atau klorofilmeter komersial yang mahal; "
+            "daun bukan larutan sehingga wajib koreksi hamburan dengan kanal referensi NIR."),
+        "Evidence_Log_Terkini": (
+            "[Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (CERCO-SMART baris 66; AGRIVISION baris 123). "
+            "Estimasi komponen Rp 1,41 jt + bahan habis lab. Validasi: kurva kalibrasi terhadap ekstraksi klorofil. "
+            "Risiko utama: ketergantungan total pada akses spektrofotometer. Belum dievaluasi 4 Tes."),
+        "Unblock_Trigger_Reeval_Ref": (
+            "Menunggu 4 Tes Kegagalan. Prasyarat: akses spektrofotometer + izin pelarut; protokol ekstraksi dan komoditas uji "
+            "ditetapkan; jumlah ulangan biologis direncanakan."),
+    },
+    {
+        "IDEA-ID": "IDEA-072",
+        "Tema": "Energi / Uji Kinerja Termal",
+        "Judul": "Rancang Bangun Rig Uji Kinerja Termal Kompor Biomassa Rumah Tangga Berbasis Neraca Massa dan Energi untuk Pengukuran Efisiensi yang Dapat Diulang",
+        "Status": "DRAFT",
+        "Iterasi": "0/3",
+        "Sync_State": "SYNCED",
+        "Ref_Terkait": "Water Boiling Test (verifikasi); ISO 19867-1 (verifikasi); neraca massa-energi",
+        "Konteks_Masalah_Kontribusi": (
+            "Klaim 'kompor lebih hemat' tidak didukung angka yang dapat diulang; WBT manual bergantung pelaksana. "
+            "Rig mengotomatisasi pencatatan massa bahan bakar, massa air, dan suhu."),
+        "Evidence_Log_Terkini": (
+            "[Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (gasifier sekam baris 79; ADEM pendinginan pasif baris 111). "
+            "Estimasi komponen Rp 1,61 jt. Validasi: uji keterulangan + perbandingan dua kompor + cek neraca energi. "
+            "Paling mandiri (tanpa etik/lab khusus); kebaruan paling rendah. Belum dievaluasi 4 Tes."),
+        "Unblock_Trigger_Reeval_Ref": (
+            "Menunggu 4 Tes Kegagalan. Prasyarat: ruang uji berventilasi + APD; neraca 1 g dan termokopel terkalibrasi; "
+            "akses oven untuk kadar air bahan bakar; teks WBT/ISO 19867-1 diperoleh."),
+    },
+]
+
+
+def main():
+    rows = m.read_csv(m.REMOTE_CSV)
+    ids = {n["IDEA-ID"] for n in NEW}
+    rows = [r for r in rows if r["IDEA-ID"] not in ids]
+    rows.extend(NEW)
+    rows.sort(key=lambda r: int(r["IDEA-ID"].split("-")[1]))
+    m.write_csv(rows)
+    m.write_txt(rows)
+    m.write_xlsx(rows)
+    print("Total:", len(rows))
+    print("Counts:", m.counts(rows))
+
+
+if __name__ == "__main__":
+    main()

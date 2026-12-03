@@ -67,6 +67,11 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 | IDEA-065 | [Jaringan / FTTH] Verifikator Anggaran Redaman GPON G.984 | EVALUATING | 0/3 | SYNCED | ITU-T G.984; loss splitter 10log10(N); IEC 61300-3-4 (verifikasi) |
 | IDEA-066 | [Jaringan / Kinerja] Uji Ethernet Portabel RFC 2544 | EVALUATING | 0/3 | SYNCED | RFC 2544, IEEE 1588 PTP (verifikasi) |
 | IDEA-067 | [Jaringan / Nirkabel] Lokalisasi Sumber Gangguan Wi-Fi Multi-Titik | EVALUATING | 0/3 | SYNCED | Rencana kanal 1/6/11; FSPL (hitungan sendiri); IEEE 802.11 (verifikasi) |
+| IDEA-068 | [Kesehatan / Geriatri] Dinamometer Genggam Terkalibrasi untuk Sarkopenia | DRAFT | 0/3 | SYNCED | AWGS 2019 (verifikasi); beban mati M1/M2 |
+| IDEA-069 | [Kesehatan / Paru] Spirometer Portabel FEV1/FVC Validasi Volumetrik | DRAFT | 0/3 | SYNCED | ATS/ERS (verifikasi); syringe kalibrasi |
+| IDEA-070 | [Manufaktur / Uji Material] Alat Uji Tarik Mini Spesimen Cetak 3D | DRAFT | 0/3 | SYNCED | ASTM D638, D2990, ISO 527 (verifikasi) |
+| IDEA-071 | [Agrikultur / Optik] Klorofilmeter Dua Panjang Gelombang | DRAFT | 0/3 | SYNCED | Ekstraksi klorofil (Arnon/DMSO, verifikasi) |
+| IDEA-072 | [Energi / Termal] Rig Uji Efisiensi Kompor Biomassa (WBT) | DRAFT | 0/3 | SYNCED | Water Boiling Test, ISO 19867-1 (verifikasi) |
 
 ---
 
@@ -187,4 +192,16 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 * **Yang sudah terbaca dari sumber (bukan karangan):** rumus dan polaritas pantulan TDR serta velocity factor ±0,66; kelas PSE/PD 802.3af/at/bt, resistansi pasangan 20 Ω (Cat3)/12,5 Ω (Cat5), deteksi 19-26,5 kΩ; kelas redaman G.984 A-D (5-35 dB) dan splitter 16-64 pelanggan; spasi kanal 1/6/11 25 MHz vs okupansi DSSS 22 MHz.
 * **Hitungan sendiri (dapat direproduksi):** resolusi TDR 10 ns ≈ 1 m; jatuh tegangan 12,5 Ω × 0,6 A = 7,5 V; loss splitter 1:32 = 10log10(32) ≈ 15,05 dB; FSPL 2,437 GHz pada 1 m ≈ 40,2 dB.
 * **Sinkronisasi:** laporan diregenerasi dari registry (total 61 ide).
+
+---
+
+#### 6. Catatan Sesi 2026-12-03 — Kandidat Judul TA (Plafon Rp 3.000.000)
+* **Permintaan pengguna:** lima judul TA terinspirasi `pkmKC.txt`, biaya komponen ≤ Rp 3 juta, disertai abstrak, latar belakang urgensi, kesulitan teknis, referensi, RAB, dan esensi.
+* **Dokumen rinci:** `KANDIDAT_TA_PKMKC.md` (root repo). Registry mencatat ringkasannya sebagai `IDEA-068`–`072`, status `DRAFT`.
+* **Warisannya dari `pkmKC.txt` adalah POLA INSTRUMEN, bukan tema.** Baris yang diacu: 12 (SPORTIFY, pose estimation), 13 (alat karakterisasi creep polimer terjangkau — pola paling langsung), 60 & 100 (skrining napas), 66 & 123 (klasifikasi penyakit daun), 79 & 111 (gasifier sekam, pendinginan pasif), 129 (penyimpanan cabai), 143 (pendinginan vakum).
+* **Lima kandidat + estimasi biaya komponen:** `IDEA-068` dinamometer genggam sarkopenia (± Rp 1,26 jt); `IDEA-069` spirometer portabel (± Rp 1,51 jt); `IDEA-070` alat uji tarik mini (± Rp 2,24 jt); `IDEA-071` klorofilmeter optik (± Rp 1,41 jt); `IDEA-072` rig WBT kompor biomassa (± Rp 1,61 jt).
+* **Vonis:** 068 paling aman; 069 bisa dengan syarat spirometer referensi; 070 nilai tertinggi tetapi risiko mekanik tertinggi; 071 bergantung total pada spektrofotometer; 072 paling mandiri tetapi kebaruan terendah.
+* **Catatan kejujuran yang ditulis di dokumen:** (1) `WebSearch` kosong sepanjang sesi, sehingga **semua harga adalah estimasi kelas komponen dan belum terverifikasi**; (2) seluruh standar bertanda `[verifikasi]` belum dibaca teksnya; (3) tidak ada angka prevalensi/akurasi/efisiensi yang dikarang; (4) kelima ide tetap `DRAFT` dan belum menjalani 4 Tes Kegagalan.
+* **Gate 2:** tidak ada entri setara pada masalah, objek lapangan, dan nilai tambah di `MEMORY.md`/`MISTAKES.md`; tidak ada penabrak `Anti-Pattern` aktif (`MISTAKE-002` kit edukasi murah; `MISTAKE-008` pengguna tanpa anggaran).
+* **Sinkronisasi:** laporan diregenerasi dari registry (total 66 ide).
 
