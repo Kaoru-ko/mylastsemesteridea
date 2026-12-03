@@ -5,13 +5,13 @@ Tanggal    : 2026-12-03
 ================================================================================
 
 1. RINGKASAN STATUS IDE
-   - Total Ide Terdaftar        : 66
+   - Total Ide Terdaftar        : 67
    - FAILED_ARCHIVED            : 6 (IDEA-001, IDEA-002, IDEA-013, IDEA-020, IDEA-028, IDEA-048)
    - BLOCKED_PENDING_EVIDENCE   : 20 (IDEA-006, IDEA-014, IDEA-016, IDEA-022, IDEA-023, IDEA-025, IDEA-029, IDEA-030, IDEA-031, IDEA-032, IDEA-033, IDEA-034, IDEA-035, IDEA-036, IDEA-038, IDEA-040, IDEA-042, IDEA-049, IDEA-051, IDEA-052)
    - EVALUATING                 : 24 (IDEA-037, IDEA-039, IDEA-041, IDEA-043, IDEA-044, IDEA-045, IDEA-046, IDEA-047, IDEA-050, IDEA-053, IDEA-054, IDEA-055, IDEA-056, IDEA-057, IDEA-058, IDEA-059, IDEA-060, IDEA-061, IDEA-062, IDEA-063, IDEA-064, IDEA-065, IDEA-066, IDEA-067)
    - REVISING                   : 3 (IDEA-019, IDEA-021, IDEA-027)
    - VALIDATED_ACTIVE           : 5 (IDEA-015, IDEA-017, IDEA-018, IDEA-024, IDEA-026)
-   - DRAFT                      : 7 (IDEA-004, IDEA-005, IDEA-068, IDEA-069, IDEA-070, IDEA-071, IDEA-072)
+   - DRAFT                      : 8 (IDEA-004, IDEA-005, IDEA-068, IDEA-069, IDEA-070, IDEA-071, IDEA-072, IDEA-073)
    - SUPERSEDED                 : 1 (IDEA-003)
 
 --------------------------------------------------------------------------------
@@ -384,9 +384,9 @@ Tanggal    : 2026-12-03
   Syarat  : (1) AP pengganggu dengan posisi diketahui sebagai ground truth; (2) antena direksional dengan pola radiasi terdokumentasi; (3) lahan uji dengan denah terukur; (4) kriteria lulus: error lokalisasi dalam meter, bukan klaim 'akurat'.
 
 [IDEA-068] (Kesehatan / Geriatri) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: AWGS 2019 (Chen 2020, JAMDA); Setiati 2025 (Front Med); Halilintar 2026 (Belitung Nurs J)
-  Judul   : Rancang Bangun Dinamometer Genggam Digital dengan Lebar Pegangan yang Dapat Disetel dan Karakterisasi Galat untuk Pengukuran Kekuatan Cengkeram pada Lansia Indonesia
-  Konteks : Akar masalah bukan sekadar harga alat, melainkan Indonesia sedang merevisi ambang batas sarkopenia (28/18 kg AWGS vs 21,15/14,34 kg usulan Indonesia) sementara selisih antar-alat ukur dilaporkan 9,44 kg - lebih besar daripada selisih antar-ambang. Belum ada alat murah yang galatnya terkarakterisasi dan lebar pegangannya dapat disetel.
-  Bukti   : [Iterasi 0 - DRAFT + DATA]: Data diperoleh dari abstrak Europe PMC: prevalensi possible sarcopenia Indonesia 51,1% (n=1.598, ILAS 2023, DOI 10.33546/bnj.4368); ambang Indonesia 21,15/14,34 kg (DOI 10.3389/fmed.2025.1536848); GripAble = 63,3% Jamar, beda 9,44 kg (DOI 10.1177/17589983251322537); lebar pegangan 4-7 cm mengubah gaya (DOI 10.1177/001872089303500311). Estimasi komponen Rp 1,26 jt. Belum dievaluasi 4 Tes.
+  Judul   : Rancang Bangun Dinamometer Genggam dengan Lebar Pegangan Disetel dan Karakterisasi Galat untuk Skrining Sarkopenia Lansia Indonesia
+  Konteks : Bukan 'belum ada alat murah' - Camry terbukti r=0,97-0,99 vs Jamar. Celahnya: lebar pegangan tidak dapat disetel (menurunkan reliabilitas), tidak ada kalibrasi lapangan tertelusur, dan galat belum dikarakterisasi untuk lansia Indonesia, sementara ambang batasnya sedang direvisi (28/18 kg AWGS vs 21,15/14,34 kg usulan Indonesia).
+  Bukti   : [Iterasi 0 - DRAFT + DATA]: Data dari abstrak Europe PMC: possible sarcopenia Indonesia 51,1% (n=1.598, ILAS 2023, DOI 10.33546/bnj.4368); ambang Indonesia 21,15/14,34 kg (DOI 10.3389/fmed.2025.1536848); GripAble = 63,3% Jamar, beda 9,44 kg (DOI 10.1177/17589983251322537); Camry r=0,97/0,99 (DOI 10.1016/j.jham.2025.100291) - artinya klaim 'belum ada alat murah' SALAH; lebar pegangan tetap menurunkan reliabilitas (DOI 10.1177/17589983251347238); lebar 4-7 cm mengubah gaya (DOI 10.1177/001872089303500311). Estimasi komponen Rp 1,26 jt. Judul dipangkas ke 16 kata (batas PKM 20). Belum dievaluasi 4 Tes.
   Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; PDF primer AWGS 2019 dan protokol ASHT diperoleh; dinamometer referensi tersedia untuk Bland-Altman; anak timbangan kelas M1/M2 tersedia.
 
 [IDEA-069] (Kesehatan / Fungsi Paru) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: ATS/ERS Standardisation of Spirometry (verifikasi); kalibrasi volumetrik syringe
@@ -412,6 +412,12 @@ Tanggal    : 2026-12-03
   Konteks : Klaim 'kompor lebih hemat' tidak didukung angka yang dapat diulang; WBT manual bergantung pelaksana. Rig mengotomatisasi pencatatan massa bahan bakar, massa air, dan suhu.
   Bukti   : [Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (gasifier sekam baris 79; ADEM pendinginan pasif baris 111). Estimasi komponen Rp 1,61 jt. Validasi: uji keterulangan + perbandingan dua kompor + cek neraca energi. Paling mandiri (tanpa etik/lab khusus); kebaruan paling rendah. Belum dievaluasi 4 Tes.
   Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: ruang uji berventilasi + APD; neraca 1 g dan termokopel terkalibrasi; akses oven untuk kadar air bahan bakar; teks WBT/ISO 19867-1 diperoleh.
+
+[IDEA-073] (Kesehatan / Geriatri) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: AWGS 2019 (Chen 2020): grip <28/18 kg, 5x chair stand >=12 s, 6 m walk <1,0 m/s
+  Judul   : Rancang Bangun Stasiun Skrining Tiga Komponen Sarkopenia Berbasis Sensor untuk Lansia di Posyandu
+  Konteks : AWGS 2019 mensyaratkan tiga uji fungsional, tetapi posyandu hanya punya tensimeter, timbangan, dan pengukur tinggi; ketiga uji itu umumnya tidak dijalankan. Dinamometer murah sudah terbukti akurat (Camry r=0,97-0,99 vs Jamar), sehingga novelty bukan pada harga alat, melainkan pada PENGGABUNGAN tiga uji dalam satu stasiun dengan waktu terukur otomatis (bukan stopwatch) dan log berstempel waktu.
+  Bukti   : [Iterasi 0 - DRAFT]: Kandidat alternatif yang lebih kuat untuk PKM-KC. Tiga komponen AWGS dari abstrak Chen 2020 (DOI 10.1016/j.jamda.2019.12.012). Estimasi komponen Rp 2,12 jt; tiap item < Rp 1 jt (patuh aturan RAB PKM). Ground truth: beban mati untuk gaya, video 60 fps untuk waktu, meteran untuk jarak. Risiko: sensor IR lintasan 6 m rawan salah picu. Belum dievaluasi 4 Tes.
+  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: izin etik + subjek lansia; lintasan 6 m datar; beban mati M1/M2; kamera 60 fps untuk ground truth waktu; verifikasi PDF primer AWGS 2019.
 
 --------------------------------------------------------------------------------
 3. ARSIP KEGAGALAN AKTIF (MISTAKES.md)

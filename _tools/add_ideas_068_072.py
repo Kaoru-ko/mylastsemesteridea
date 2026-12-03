@@ -9,20 +9,22 @@ NEW = [
     {
         "IDEA-ID": "IDEA-068",
         "Tema": "Kesehatan / Geriatri",
-        "Judul": "Rancang Bangun Dinamometer Genggam Digital dengan Lebar Pegangan yang Dapat Disetel dan Karakterisasi Galat untuk Pengukuran Kekuatan Cengkeram pada Lansia Indonesia",
+        "Judul": "Rancang Bangun Dinamometer Genggam dengan Lebar Pegangan Disetel dan Karakterisasi Galat untuk Skrining Sarkopenia Lansia Indonesia",
         "Status": "DRAFT",
         "Iterasi": "0/3",
         "Sync_State": "SYNCED",
         "Ref_Terkait": "AWGS 2019 (Chen 2020, JAMDA); Setiati 2025 (Front Med); Halilintar 2026 (Belitung Nurs J)",
         "Konteks_Masalah_Kontribusi": (
-            "Akar masalah bukan sekadar harga alat, melainkan Indonesia sedang merevisi ambang batas sarkopenia (28/18 kg AWGS vs "
-            "21,15/14,34 kg usulan Indonesia) sementara selisih antar-alat ukur dilaporkan 9,44 kg - lebih besar daripada selisih "
-            "antar-ambang. Belum ada alat murah yang galatnya terkarakterisasi dan lebar pegangannya dapat disetel."),
+            "Bukan 'belum ada alat murah' - Camry terbukti r=0,97-0,99 vs Jamar. Celahnya: lebar pegangan tidak dapat disetel "
+            "(menurunkan reliabilitas), tidak ada kalibrasi lapangan tertelusur, dan galat belum dikarakterisasi untuk lansia "
+            "Indonesia, sementara ambang batasnya sedang direvisi (28/18 kg AWGS vs 21,15/14,34 kg usulan Indonesia)."),
         "Evidence_Log_Terkini": (
-            "[Iterasi 0 - DRAFT + DATA]: Data diperoleh dari abstrak Europe PMC: prevalensi possible sarcopenia Indonesia 51,1% "
-            "(n=1.598, ILAS 2023, DOI 10.33546/bnj.4368); ambang Indonesia 21,15/14,34 kg (DOI 10.3389/fmed.2025.1536848); "
-            "GripAble = 63,3% Jamar, beda 9,44 kg (DOI 10.1177/17589983251322537); lebar pegangan 4-7 cm mengubah gaya "
-            "(DOI 10.1177/001872089303500311). Estimasi komponen Rp 1,26 jt. Belum dievaluasi 4 Tes."),
+            "[Iterasi 0 - DRAFT + DATA]: Data dari abstrak Europe PMC: possible sarcopenia Indonesia 51,1% (n=1.598, ILAS 2023, "
+            "DOI 10.33546/bnj.4368); ambang Indonesia 21,15/14,34 kg (DOI 10.3389/fmed.2025.1536848); GripAble = 63,3% Jamar, "
+            "beda 9,44 kg (DOI 10.1177/17589983251322537); Camry r=0,97/0,99 (DOI 10.1016/j.jham.2025.100291) - artinya klaim "
+            "'belum ada alat murah' SALAH; lebar pegangan tetap menurunkan reliabilitas (DOI 10.1177/17589983251347238); "
+            "lebar 4-7 cm mengubah gaya (DOI 10.1177/001872089303500311). Estimasi komponen Rp 1,26 jt. "
+            "Judul dipangkas ke 16 kata (batas PKM 20). Belum dievaluasi 4 Tes."),
         "Unblock_Trigger_Reeval_Ref": (
             "Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; PDF primer AWGS 2019 dan protokol ASHT "
             "diperoleh; dinamometer referensi tersedia untuk Bland-Altman; anak timbangan kelas M1/M2 tersedia."),
@@ -102,6 +104,28 @@ NEW = [
         "Unblock_Trigger_Reeval_Ref": (
             "Menunggu 4 Tes Kegagalan. Prasyarat: ruang uji berventilasi + APD; neraca 1 g dan termokopel terkalibrasi; "
             "akses oven untuk kadar air bahan bakar; teks WBT/ISO 19867-1 diperoleh."),
+    },
+    {
+        "IDEA-ID": "IDEA-073",
+        "Tema": "Kesehatan / Geriatri",
+        "Judul": "Rancang Bangun Stasiun Skrining Tiga Komponen Sarkopenia Berbasis Sensor untuk Lansia di Posyandu",
+        "Status": "DRAFT",
+        "Iterasi": "0/3",
+        "Sync_State": "SYNCED",
+        "Ref_Terkait": "AWGS 2019 (Chen 2020): grip <28/18 kg, 5x chair stand >=12 s, 6 m walk <1,0 m/s",
+        "Konteks_Masalah_Kontribusi": (
+            "AWGS 2019 mensyaratkan tiga uji fungsional, tetapi posyandu hanya punya tensimeter, timbangan, dan pengukur tinggi; "
+            "ketiga uji itu umumnya tidak dijalankan. Dinamometer murah sudah terbukti akurat (Camry r=0,97-0,99 vs Jamar), "
+            "sehingga novelty bukan pada harga alat, melainkan pada PENGGABUNGAN tiga uji dalam satu stasiun dengan waktu terukur "
+            "otomatis (bukan stopwatch) dan log berstempel waktu."),
+        "Evidence_Log_Terkini": (
+            "[Iterasi 0 - DRAFT]: Kandidat alternatif yang lebih kuat untuk PKM-KC. Tiga komponen AWGS dari abstrak Chen 2020 "
+            "(DOI 10.1016/j.jamda.2019.12.012). Estimasi komponen Rp 2,12 jt; tiap item < Rp 1 jt (patuh aturan RAB PKM). "
+            "Ground truth: beban mati untuk gaya, video 60 fps untuk waktu, meteran untuk jarak. "
+            "Risiko: sensor IR lintasan 6 m rawan salah picu. Belum dievaluasi 4 Tes."),
+        "Unblock_Trigger_Reeval_Ref": (
+            "Menunggu 4 Tes Kegagalan. Prasyarat: izin etik + subjek lansia; lintasan 6 m datar; beban mati M1/M2; "
+            "kamera 60 fps untuk ground truth waktu; verifikasi PDF primer AWGS 2019."),
     },
 ]
 

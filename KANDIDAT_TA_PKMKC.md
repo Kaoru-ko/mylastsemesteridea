@@ -13,6 +13,8 @@
 3. **Standar teknis** (ASTM/ISO/IEEE/AWGS/ATS-ERS) yang dirujuk di bawah **belum diverifikasi teksnya** di sesi ini. Semua ditandai `[verifikasi]`. Tidak ada nomor standar yang dikarang; yang ditulis adalah standar yang memang dikenal ada.
 4. **Tidak ada angka prevalensi, akurasi, atau efisiensi yang dikarang.** Untuk `IDEA-068`, data prevalensi Indonesia **berhasil diperoleh** dari abstrak Europe PMC dan dicatat lengkap di §2.3 beserta status verifikasinya; nilai ambang AWGS masih berasal dari rekam indeks, bukan PDF primer.
 5. Semua ide di sini berstatus **`DRAFT`** — belum dievaluasi, belum boleh diklaim layak.
+6. **Kepatuhan pedoman PKM yang sudah diperiksa (berdasarkan daftar kesalahan umum yang diberikan pengguna):** judul ≤20 kata (§2.1 sudah dipangkas dari 21), tidak memakai akronim tidak baku, permasalahan aktual (ambang batas sedang direvisi), RAB tidak memuat honorarium/sewa/penyimpanan data dan **tiap item < Rp 1.000.000** (§2.7 — anak timbangan Rp 250.000, load cell Rp 350.000, semuanya di bawah plafon item), serta luaran dinyatakan. **Yang belum bisa saya verifikasi: format penulisan (font/margin) dan buku pedoman resmi PKM-KC 2026** — keduanya wajib Anda cek sendiri ke pedoman resmi.
+7. **RAB berisiko gugur administratif sesuai poin 3 pedoman.** Pengadaan alat yang sifatnya "satu set instrumen" perlu dipecah per item di bawah Rp 1.000.000 dan dijelaskan bahwa ini komponen penelitian, bukan pembelian alat laboratorium. Jangan menulis "membeli dinamometer" — tulis "komponen pengembangan prototipe".
 
 ---
 
@@ -43,17 +45,32 @@ Biaya = komponen inti saja. **Belum termasuk** kotak/enclosure, PCB custom, ongk
 
 ## 2. `IDEA-068` — Dinamometer Genggam untuk Skrining Sarkopenia
 
-### 2.1 Judul kerja (3 varian — sudah disesuaikan dengan temuan baru)
+### 2.1 Judul kerja (sudah diperbaiki: ≤20 kata sesuai pedoman PKM)
 
-1. **Rancang Bangun Dinamometer Genggam Digital dengan Lebar Pegangan yang Dapat Disetel dan Karakterisasi Galat untuk Pengukuran Kekuatan Cengkeram pada Lansia Indonesia** ← **rekomendasi utama**
-2. **GRIPSCALE: Dinamometer Genggam Terkalibrasi Berbasis Load Cell dengan Pencatatan Posisi Pegangan Otomatis dan Analisis Kesepakatan terhadap Alat Referensi**
-3. **Rancang Bangun Alat Ukur Kekuatan Genggam Berbiaya Rendah untuk Skrining Sarkopenia dengan Validasi Kalibrasi Beban Mati dan Reliabilitas Test-Retest pada Kader Posyandu**
+1. **Rancang Bangun Dinamometer Genggam dengan Lebar Pegangan Disetel dan Karakterisasi Galat untuk Skrining Sarkopenia Lansia Indonesia** — **16 kata** ← **rekomendasi utama**
+2. **Dinamometer Genggam Terkalibrasi dengan Pencatatan Lebar Pegangan untuk Skrining Sarkopenia pada Lansia Indonesia** — **13 kata**
+3. **Rancang Bangun Dinamometer Genggam Berbasis Load Cell dengan Kalibrasi Beban Mati untuk Skrining Sarkopenia di Posyandu** — **17 kata**
 
-**Alasan perubahan:** varian lama ("…Berbiaya Rendah…") menjual harga sebagai pembeda. Itu lemah, karena produk murah sudah banyak. Varian baru menjual **karakterisasi galat, lebar pegangan yang dapat disetel, dan pencatatan posisi** — tiga hal yang justru menjadi akar masalah pada data yang baru diperoleh.
+**Koreksi penting:** varian sebelumnya ("…Karakterisasi Galat untuk Pengukuran Kekuatan Cengkeram pada Lansia Indonesia") berjumlah **21 kata** — **melanggar batas maksimal 20 kata** pada pedoman PKM. Sudah dipangkas.
+
+**Alasan perubahan isi:** varian lama ("…Berbiaya Rendah…") menjual harga sebagai pembeda. Itu lemah, karena produk murah sudah banyak di pasaran (Camry, GripAble, K-Force). Varian baru menjual **lebar pegangan yang dapat disetel + karakterisasi galat + pencatatan posisi**.
 
 ### 2.1b Judul alternatif jika pembimbing menuntut nuansa klinis
 
-4. **Rancang Bangun Instrumen Ukur Kekuatan Genggam Terkalibrasi untuk Menunjang Penetapan Ambang Batas Sarkopenia Populasi Indonesia: Studi Karakterisasi Galat dan Kesepakatan Alat**
+4. **Instrumen Ukur Kekuatan Genggam Terkalibrasi untuk Penetapan Ambang Batas Sarkopenia Indonesia** — 12 kata
+
+### 2.1c ⚠️ Kelemahan terbesar ide ini (harus dibaca sebelum memilih)
+
+**Dinamometer murah sudah ada dan sudah terbukti cukup akurat.** Studi pada 120 orang dewasa India melaporkan Camry (dinamometer digital harga ratusan ribu) berkorelasi **0,97 (tangan dominan) dan 0,99 (non-dominan)** terhadap Jamar (DOI `10.1016/j.jham.2025.100291`). Artinya klaim "belum ada alat murah" **salah** dan tidak boleh dipakai.
+
+Jika pembeda satu-satunya adalah harga, ide ini akan gugur dengan pola yang **sama persis seperti `MISTAKE-002`** (kalah dari produk komersial murah). Pembeda yang masih tersisa dan harus dipertahankan:
+
+1. **Lebar pegangan dapat disetel + posisinya tercatat otomatis** — Camry, GripAble, dan K-Force memakai lebar tetap; K-Force bahkan terbukti reliabilitasnya turun karena itu (DOI `10.1177/17589983251347238`).
+2. **Kalibrasi tertelusur dengan beban mati + prosedur lapangan** — alat konsumen tidak menyertakan sertifikat kalibrasi maupun cara mengkalibrasi ulang.
+3. **Karakterisasi galat yang dipublikasikan untuk populasi lansia Indonesia** — belum ada.
+4. **Keterjangkauan perawatan** (bisa diperbaiki lokal, bukan barang impor sekali pakai).
+
+**Vonis jujur:** keempat pembeda itu **cukup untuk skripsi** (karena skripsi menilai kualitas karakterisasi, bukan kebaruan produk), tetapi **tipis untuk PKM-KC** yang menuntut novelty kuat. Jangan memakai ide ini untuk PKM-KC tanpa menambah satu unsur baru yang benar-benar berbeda.
 
 ### 2.2 Akar permasalahan — disusun berlapis
 
@@ -61,6 +78,8 @@ Premis awal saya sebelumnya ("harganya mahal") ternyata **terlalu dangkal**. Set
 
 **Lapis 1 — Angkanya besar dan sudah diukur di Indonesia.**
 Analisis sekunder data Survei Longitudinal Indonesia (ILAS) 2023 terhadap 1.598 lansia berusia 60 tahun ke atas yang **memiliki pengukuran kekuatan genggam yang sah** menemukan **51,1% mengalami "possible sarcopenia"** memakai ambang AWGS 2019. Penulisnya secara eksplisit merekomendasikan **integrasi pengukuran kekuatan genggam rutin** ke layanan kesehatan masyarakat dan keperawatan komunitas. Sumber: Halilintar & Pujiyanto, *Belitung Nursing Journal*, 2026, DOI `10.33546/bnj.4368`.
+
+**Catatan tentang rentang angka 9,1%–59%.** Rentang itu berasal dari halaman berita BPOM (dikutip dari pernyataan Deputi BPOM), dan **halaman tersebut tidak menyebut kriteria diagnosis, alat ukur, maupun angka SARC-F 17,6%** — klaim SARC-F itu tidak saya temukan di sumbernya sehingga tidak saya pakai. Rentang 9,1–59% terlalu lebar untuk dipakai sebagai dasar argumen; yang saya pakai adalah angka dari studi ber-metode (51,1%, 45,5%, 41,4%). **Rentang lebar itu sendiri justru bukti tambahan untuk argumen utama: hasil pengukuran sarkopenia di Indonesia sangat tidak seragam** — dan ketidakseragaman itu sebagian datang dari alat serta ambang yang berbeda.
 
 **Lapis 2 — Ambang batasnya sedang diperdebatkan di Indonesia.**
 Studi multisentris Indonesia (Setiati dkk., *Frontiers in Medicine*, 2025, DOI `10.3389/fmed.2025.1536848`) menyusun ambang **khusus Indonesia** dari data orang sehat usia 20–39 tahun dan mendapat angka **21,15 kg (pria) dan 14,34 kg (wanita)** — jauh di bawah ambang AWGS 2019 sebesar **28 kg (pria) dan 18 kg (wanita)**. Alasan mereka menyusun ambang baru: ambang AWGS 2019 menghasilkan prevalensi "possible sarcopenia" yang **tidak wajar tingginya**. Dua studi Indonesia lain juga melaporkan angka tinggi (45,5% pada studi multisentris di *Annals of Geriatric Medicine and Research*, DOI `10.4235/agmr.24.0144`; 41,4% pada pasien diabetes di puskesmas, *Folia Medica*, DOI `10.3897/folmed.68.e184141`).
@@ -178,7 +197,34 @@ Sisa ± Rp 1,7 juta dari plafon Rp 3 juta — cukup untuk cadangan komponen rusa
 
 **Kelemahan:** novelty alat rendah — nilai TA seluruhnya bergantung pada kualitas validasi. Butuh izin etik dan subjek lansia. Tanpa Bland–Altman dan tanpa karakterisasi galat, ini akan dinilai tugas praktikum.
 
-### 2.10 Yang akan menggugurkan ide ini
+### 2.10 Apakah masalah ini selama ini gagal teratasi? — penelusuran jujur
+
+Pertanyaan Anda tepat: **"selama ini bisa teratasi nggak, kendalanya apa, gagal terus?"** Ini jawabannya, dipisah antara yang terbukti dan yang tidak.
+
+**A. Yang sudah berhasil — jangan diklaim sebagai "belum ada solusi".**
+- **Pengukuran genggaman sudah terbukti dapat dilakukan dan berguna.** Dinamometer digital murah (Camry) sudah terbukti berkorelasi 0,97–0,99 dengan Jamar (DOI `10.1016/j.jham.2025.100291`). Reliabilitas test-retest alat digital juga tinggi, ICC 0,96 (DOI `10.1016/j.jesf.2026.200476`).
+- **Artinya: hambatan "alat" sudah sebagian teratasi oleh produk komersial.** Klaim "belum ada alat murah" adalah klaim yang salah dan mudah dijatuhkan reviewer.
+
+**B. Yang belum teratasi — dan ini celah penelitiannya.**
+- **Kesepakatan antar-alat tidak terjamin.** Meski beberapa alat berkorelasi tinggi, alat lain (GripAble) hanya 63,3% dari Jamar dengan selisih 9,44 kg, dan Camry pada subjek sirosis hanya r=0,82 dengan pencilan (DOI `10.22540/jfsf-11-101`). Jadi "murah dan akurat" tidak berlaku umum — **tergantung alat dan populasi**.
+- **Lebar pegangan tetap tidak dapat disetel pada banyak alat**, dan itu terbukti menurunkan reliabilitas (DOI `10.1177/17589983251347238`).
+- **Tidak ada prosedur kalibrasi lapangan yang disertakan produsen.** Alat konsumen tidak memberi cara memverifikasi bahwa alatnya masih benar setelah dipakai setahun.
+- **Ambang batas untuk Indonesia belum final** — masih diperdebatkan (28/18 vs 21,15/14,34 kg).
+- **Data di lapangan tidak seragam** — inilah sebabnya rentang prevalensi nasional melebar 9,1%–59%.
+
+**C. Apakah "gagal terus"?**
+Tidak. Ini bukan kegagalan berulang seperti ide ventilator atau alat diagnosis yang sering gugur. Ini **keterlambatan**: alat ukurnya sudah ada, tetapi **belum ada yang menstandarkan cara memakainya di Indonesia dan membuktikan galatnya**. Itu pekerjaan yang belum dikerjakan, bukan pekerjaan yang sudah gagal berkali-kali.
+
+**D. Pembeda yang masih sah (dan harus dipertahankan):**
+1. Lebar pegangan disetel + posisinya tercatat otomatis.
+2. Kalibrasi tertelusur beban mati + prosedur lapangan yang bisa diulang kader.
+3. Karakterisasi galat + kesepakatan (Bland–Altman) yang dipublikasikan untuk lansia Indonesia.
+4. Dapat diperbaiki/dikalibrasi lokal, bukan barang impor sekali pakai.
+
+**E. Vonis realistis:**
+Cukup kuat untuk **skripsi** (yang dinilai kualitas karakterisasi). **Tipis untuk PKM-KC** (yang menuntut novelty produk). Lihat §2.1c.
+
+### 2.11 Yang akan menggugurkan ide ini
 
 - Tidak ada akses subjek lansia / izin etik tidak keluar → validasi reliabilitas tidak bisa dijalankan.
 - Tidak ada dinamometer referensi **dan** pembimbing menuntut uji kesepakatan → turunkan klaim menjadi kalibrasi statis saja, atau ganti judul.
@@ -470,6 +516,60 @@ Sisa ± Rp 1,4 juta — cukup untuk bahan bakar uji, penggantian termokopel, dan
 ---
 
 ## 7. Perbandingan dan Jawaban "Bisa Dilakukan atau Tidak"
+
+### 7.0 `IDEA-073` — Stasiun Skrining Tiga Komponen Fungsional AWGS (alternatif yang lebih kuat untuk PKM-KC)
+
+**Mengapa ini muncul:** dari data yang diperoleh, ternyata **kekuatan genggam saja bukan novel.** Camry sudah r=0,97–0,99 terhadap Jamar dan harganya ratusan ribu. Klaim "membuat dinamometer murah" akan gugur dengan pola `MISTAKE-002`. Yang belum ada adalah **satu perangkat yang menjalankan tiga uji AWGS secara konsisten sekaligus**, dengan hasil tercatat dan tidak bergantung pada stopwatch manusia.
+
+**Tiga komponen yang diwajibkan AWGS 2019** (dari abstrak Chen dkk., JAMDA 2020):
+1. Kekuatan genggam <28 kg (pria) / <18 kg (wanita).
+2. Uji berdiri-duduk 5 kali **≥12 detik**.
+3. Uji jalan 6 meter **<1,0 m/s**.
+
+**Judul (16 kata):**
+> **Rancang Bangun Stasiun Skrining Tiga Komponen Sarkopenia Berbasis Sensor untuk Lansia di Posyandu**
+
+**Apa alatnya — cara kerjanya.**
+Satu unit portabel berisi:
+- **Genggaman:** load cell + HX711 + pegangan disetel (seperti `IDEA-068`).
+- **Berdiri-duduk:** alas duduk dengan sensor beban (load cell) yang mendeteksi saat beban tubuh meninggalkan kursi dan kembali; waktu 5 siklus dihitung otomatis, bukan dengan stopwatch.
+- **Jalan 6 meter:** dua pasang sensor penghalang inframerah (atau ultrasonik) di titik start dan finish pada lintasan 6 m; waktu tempuh dihitung otomatis.
+- **Satu pengendali** (ESP32) yang menyatukan ketiga hasil, menampilkan keputusan "perlu rujukan / tidak" berdasarkan ambang AWGS, dan menyimpan log berstempel waktu.
+
+**Mengapa ini lebih kuat daripada dinamometer saja:**
+1. **Novelty nyata.** Tidak ada produk komersial yang menggabungkan ketiganya; yang ada alat terpisah (dinamometer, stopwatch, meteran).
+2. **Menjawab masalah yang sudah terbukti.** AWGS 2019 mengharuskan tiga uji, tetapi di posyandu hanya ada tensimeter, timbangan, dan pengukur tinggi. Ketiga uji itu umumnya tidak dilakukan.
+3. **Menghilangkan sumber galat manusia.** Stopwatch reaksi manusia ±0,1–0,2 detik; pada ambang 12 detik itu sekitar 1–2% — tidak fatal, tetapi pada uji jalan 6 m dengan ambang 1,0 m/s, galat reaksi bisa mengubah keputusan pada kasus batas.
+4. **Tetap murah.** Ketiga sensor memakai basis yang sama (load cell, IR, ESP32).
+
+**Estimasi biaya komponen:**
+
+| Komponen | Fungsi | Estimasi |
+|---|---|---|
+| 2× load cell 50 kg (genggam + alas kursi) | Gaya genggam & beban duduk | Rp 700.000 |
+| 2× modul HX711 | Penguat ADC | Rp 50.000 |
+| Sensor penghalang IR/ultrasonik (2 pasang) | Start/finish 6 m | Rp 240.000 |
+| ESP32 + tampilan + SD/RTC | Pengendali & log | Rp 260.000 |
+| Baterai + regulator | Daya portabel | Rp 130.000 |
+| Mekanik: pegangan disetel, alas kursi, tripod sensor | Struktur | Rp 400.000 |
+| Anak timbangan M1/M2 | **Ground truth** | Rp 250.000 |
+| PCB, kabel, misc | Perakitan | Rp 90.000 |
+| **TOTAL** | | **± Rp 2.120.000** |
+
+Masih di bawah plafon Rp 3 juta, dan **setiap item < Rp 1.000.000** (sesuai aturan RAB PKM poin 3).
+
+**Validasi (ground truth murah semua):**
+- Genggaman: beban mati bersertifikat.
+- Waktu: stopwatch video 60 fps sebagai pembanding (video memungkinkan penentuan frame, jauh lebih akurat daripada stopwatch manual).
+- Jarak: meteran terkalibrasi.
+- Uji kesepakatan: Bland–Altman antara alat dan pengukuran manual dua pengamat.
+
+**Kelemahan yang harus diakui:**
+- Cakupan lebih lebar = risiko pengerjaan lebih tinggi. Jika waktu terbatas, kerjakan genggaman + satu uji waktu lebih dulu.
+- Sensor IR pada lintasan 6 m rawan salah picu (kaki, bayangan, orang lewat) → butuh logika debounce dan penempatan tinggi yang tepat.
+- Tetap bukan alat diagnostik; hanya menjalankan uji sesuai kriteria.
+
+**Vonis:** **ini kandidat PKM-KC yang lebih kuat daripada `IDEA-068`**, karena novelty-nya jelas dan tidak bertabrakan dengan produk murah yang sudah ada. Untuk skripsi, `IDEA-068` lebih aman karena ruang lingkupnya lebih sempit.
 
 ### 7.1 Matriks risiko
 

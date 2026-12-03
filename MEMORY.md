@@ -68,6 +68,7 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 | IDEA-066 | [Jaringan / Kinerja] Uji Ethernet Portabel RFC 2544 | EVALUATING | 0/3 | SYNCED | RFC 2544, IEEE 1588 PTP (verifikasi) |
 | IDEA-067 | [Jaringan / Nirkabel] Lokalisasi Sumber Gangguan Wi-Fi Multi-Titik | EVALUATING | 0/3 | SYNCED | Rencana kanal 1/6/11; FSPL (hitungan sendiri); IEEE 802.11 (verifikasi) |
 | IDEA-068 | [Kesehatan / Geriatri] Dinamometer Genggam Lebar Pegangan Disetel + Karakterisasi Galat | DRAFT | 0/3 | SYNCED | AWGS 2019 (Chen 2020); Setiati 2025; Halilintar 2026 |
+| IDEA-073 | [Kesehatan / Geriatri] Stasiun Skrining Tiga Komponen Fungsional AWGS Portabel | DRAFT | 0/3 | SYNCED | AWGS 2019 (grip, 5x chair stand >=12 s, 6 m walk <1,0 m/s) |
 | IDEA-069 | [Kesehatan / Paru] Spirometer Portabel FEV1/FVC Validasi Volumetrik | DRAFT | 0/3 | SYNCED | ATS/ERS (verifikasi); syringe kalibrasi |
 | IDEA-070 | [Manufaktur / Uji Material] Alat Uji Tarik Mini Spesimen Cetak 3D | DRAFT | 0/3 | SYNCED | ASTM D638, D2990, ISO 527 (verifikasi) |
 | IDEA-071 | [Agrikultur / Optik] Klorofilmeter Dua Panjang Gelombang | DRAFT | 0/3 | SYNCED | Ekstraksi klorofil (Arnon/DMSO, verifikasi) |
