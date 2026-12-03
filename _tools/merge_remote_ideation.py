@@ -97,7 +97,7 @@ def write_txt(rows):
     lines = ["="*80,
              "LAPORAN RINGKAS IDEASI TUGAS AKHIR (SYNCED WITH MEMORY.md & MISTAKES.md)",
              "Repositori : https://github.com/Kaoru-ko/mylastsemesteridea (Branch: IdeJudulTA)",
-             "Tanggal    : 2026-11-26",
+             "Tanggal    : 2026-12-03",
              "="*80, "",
              "1. RINGKASAN STATUS IDE",
              "   - Total Ide Terdaftar        : %d" % len(rows)]
@@ -165,7 +165,7 @@ def sheet_xml(rows):
 def write_xlsx(rows):
     c = counts(rows)
     dash = [["LAPORAN STATUS IDEASI TUGAS AKHIR (BRANCH: IdeJudulTA)"],
-            ["Tanggal Sinkronisasi", "2026-11-26"],
+            ["Tanggal Sinkronisasi", "2026-12-03"],
             ["Repositori", "Kaoru-ko/mylastsemesteridea"],
             ["Catatan", "KEEP adalah status kerja; enum resmi mengikuti SETUPS.md."],
             [],

@@ -57,6 +57,11 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 | IDEA-055 | [Akuakultur / Pakan] Smart Fish Feed Dispenser: Jadwal + Konsumsi | EVALUATING | 0/3 | SYNCED | FCR (metrik baku); pedoman budidaya (verifikasi) |
 | IDEA-056 | [Peternakan / Hatchery] Egg Candling & Fertility Counting | EVALUATING | 0/3 | SYNCED | Candling manual (ground truth); pedoman hatchery (verifikasi) |
 | IDEA-057 | [Akuakultur / Aquaponics] Smart Aquaponics: DO, pH, EC, Suhu | EVALUATING | 0/3 | SYNCED | Winkler/ISO 5814 (verifikasi); pedoman akuaponik (verifikasi) |
+| IDEA-058 | [Konstruksi / Beton] Maturity Meter Beton: Suhu Tertanam & Nurse-Saul | EVALUATING | 0/3 | SYNCED | ASTM C1074 (verifikasi); SNI 2847 (verifikasi) |
+| IDEA-059 | [Pangan / Pengeringan] Alat Ukur Aktivitas Air (aw) Portabel | EVALUATING | 0/3 | SYNCED | ASTM E104 (verifikasi); ISO 21807 (verifikasi) |
+| IDEA-060 | [Sanitasi / Air] Inkubator 35 C Peltier + Skoring MPN Coliform | EVALUATING | 0/3 | SYNCED | Metode MPN baku (verifikasi); Permenkes air minum (verifikasi) |
+| IDEA-061 | [Air Minum / UV] Reaktor Desinfeksi UV-C Dosis Terverifikasi | EVALUATING | 0/3 | SYNCED | Panduan desinfeksi UV (verifikasi); NSF/ANSI 55 (verifikasi) |
+| IDEA-062 | [Kemasan Pangan] Uji Kebocoran Kemasan Vacuum Decay | EVALUATING | 0/3 | SYNCED | ASTM F2338, ASTM D3078 (verifikasi) |
 
 ---
 
@@ -154,4 +159,15 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 * **Kandidat baru:** `IDEA-035`-`IDEA-047` dan `IDEA-049`-`IDEA-051`; status `BLOCKED_PENDING_EVIDENCE` atau `EVALUATING` sesuai akses. `IDEA-048` -> `FAILED_ARCHIVED` (`MISTAKE-008`).
 * **Legacy:** `IDEA-013/020/028` dan `MISTAKE-005/006/007` ditandai legacy tanpa data; tidak dipakai sebagai bukti aktif; digantikan oleh `IDEA-049/050/051`.
 * **Catatan bukti:** standar bertanda `(verifikasi)` belum diverifikasi edisinya; tidak ada DOI baru yang dikarang. Hitungan psikrometri, F0, propagasi error, dan resolusi gravimetri adalah hitungan sendiri dan dapat direproduksi.
+
+---
+
+#### 4. Catatan Sesi 2026-12-03 — Turunan Referensi Mutlak `pkmKC.txt`
+* **Sumber acuan:** `pkmKC.txt` (145 judul PKM-KC yang lolos pendanaan) ditetapkan pengguna sebagai referensi mutlak. File ini hanya dipakai sebagai *pola kelayakan* (proporsi tema, kombinasi sensor + inferensi, kejelasan luaran), **bukan** sebagai bukti bahwa judul turunan akan lolos.
+* **Pola yang terbaca dari 145 judul:** dominan IoT (27 kemunculan "IoT") + deep learning (15) + kecerdasan buatan (11); tema disabilitas/inklusi (13), kesehatan klinis (puluhan), dan kebencanaan (5) sangat sering; tema pascapanen/peternakan/akuakultur hampir tidak ada (gabah=0, ternak=0). Lima judul turunan sengaja **tidak** meniru klaster jenuh tersebut.
+* **Judul turunan (5, semua `EVALUATING` 0/3):** `IDEA-058` maturity meter beton; `IDEA-059` alat ukur aktivitas air; `IDEA-060` inkubator Peltier + skoring MPN coliform; `IDEA-061` reaktor UV-C dosis terverifikasi; `IDEA-062` uji kebocoran kemasan vacuum decay.
+* **Gate 2 (dedup):** tidak ada entri setara di `MEMORY.md` maupun `MISTAKES.md`; tidak ada penabrak `Anti-Pattern` aktif. Klaster kesehatan disensor (tunanetra, tuberkulosis, stunting, diabetes, stroke, PPG) karena sudah jenuh di `pkmKC.txt` maupun registry.
+* **Risiko yang dinyatakan terbuka:** kelima ide berbagi pola "sensor + pembacaan digital" yang juga umum di `pkmKC.txt`; tanpa kalibrasi terhadap metode baku, keunggulan klaim tidak terbukti. Semua standar yang dirujuk masih bertanda `(verifikasi)`.
+* **Belum dilakukan:** evaluasi 4 Tes penuh dan keputusan `PROVISIONAL_PASS`/`FAILED_ARCHIVED`. Status tetap `EVALUATING` sampai `Unblock_Trigger` masing-masing terpenuhi.
+* **Sinkronisasi:** `IDEATION_REPORT.csv`, `.txt`, `.xlsx` diregenerasi dari registry (total 56 ide).
 
