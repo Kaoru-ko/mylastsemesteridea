@@ -62,6 +62,11 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 | IDEA-060 | [Sanitasi / Air] Inkubator 35 C Peltier + Skoring MPN Coliform | EVALUATING | 0/3 | SYNCED | Metode MPN baku (verifikasi); Permenkes air minum (verifikasi) |
 | IDEA-061 | [Air Minum / UV] Reaktor Desinfeksi UV-C Dosis Terverifikasi | EVALUATING | 0/3 | SYNCED | Panduan desinfeksi UV (verifikasi); NSF/ANSI 55 (verifikasi) |
 | IDEA-062 | [Kemasan Pangan] Uji Kebocoran Kemasan Vacuum Decay | EVALUATING | 0/3 | SYNCED | ASTM F2338, ASTM D3078 (verifikasi) |
+| IDEA-063 | [Jaringan / Kabel] Lokalisasi Gangguan & Panjang Kabel LAN via TDR | EVALUATING | 0/3 | SYNCED | Prinsip TDR (d=v*t/2); TIA-568/ISO 11801 (verifikasi) |
+| IDEA-064 | [Jaringan / PoE] Analisis Daya PoE & Sisa Panjang Kabel Maksimum | EVALUATING | 0/3 | SYNCED | IEEE 802.3af/at/bt; TIA-568 (verifikasi) |
+| IDEA-065 | [Jaringan / FTTH] Verifikator Anggaran Redaman GPON G.984 | EVALUATING | 0/3 | SYNCED | ITU-T G.984; loss splitter 10log10(N); IEC 61300-3-4 (verifikasi) |
+| IDEA-066 | [Jaringan / Kinerja] Uji Ethernet Portabel RFC 2544 | EVALUATING | 0/3 | SYNCED | RFC 2544, IEEE 1588 PTP (verifikasi) |
+| IDEA-067 | [Jaringan / Nirkabel] Lokalisasi Sumber Gangguan Wi-Fi Multi-Titik | EVALUATING | 0/3 | SYNCED | Rencana kanal 1/6/11; FSPL (hitungan sendiri); IEEE 802.11 (verifikasi) |
 
 ---
 
@@ -170,4 +175,16 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 * **Risiko yang dinyatakan terbuka:** kelima ide berbagi pola "sensor + pembacaan digital" yang juga umum di `pkmKC.txt`; tanpa kalibrasi terhadap metode baku, keunggulan klaim tidak terbukti. Semua standar yang dirujuk masih bertanda `(verifikasi)`.
 * **Belum dilakukan:** evaluasi 4 Tes penuh dan keputusan `PROVISIONAL_PASS`/`FAILED_ARCHIVED`. Status tetap `EVALUATING` sampai `Unblock_Trigger` masing-masing terpenuhi.
 * **Sinkronisasi:** `IDEATION_REPORT.csv`, `.txt`, `.xlsx` diregenerasi dari registry (total 56 ide).
+
+---
+
+#### 5. Catatan Sesi 2026-12-03 — Turunan Klaster Jaringan Komputer
+* **Temuan penting soal korpus:** `pkmKC.txt` **tidak memuat satu pun judul jaringan komputer**. Hitungan kata kunci: "jaringan" hanya 1 kemunculan dan itulah "JARINGAN SARAF TIRUAN" (bukan jaringan komputer); "wifi"/"wi-fi"/"ethernet"/"kabel"/"router" = 0; "LAN" 20 kemunculan seluruhnya pecahan kata lain ("RIPSI LANJUTA", "PENGAMBILAN KEP", "MELANOMA", "GELANG"). Yang ada hanyalah klaster **komunikasi nirkabel jarak jauh/offline**: LoRa (2), nirinternet (1), blank spot (1), radio tanpa sinyal (2), enkripsi (2).
+* **Konsekuensi metodologis (dinyatakan terbuka):** tidak ada preseden jaringan komputer di korpus, sehingga kelima judul baru ini **tidak memiliki bukti pendukung dari `pkmKC.txt`**. Yang ditiru dari korpus hanyalah *bentuk*nya — instrumen dengan keluaran terukur (pola `IDEA-058`-`062` dan judul "ALAT KARAKTERISASI CREEP POLIMER … TERJANGKAU"), bukan pola temanya.
+* **Judul turunan (5, semua `EVALUATING` 0/3):** `IDEA-063` TDR kabel LAN; `IDEA-064` analisis daya PoE; `IDEA-065` verifikator anggaran redaman GPON; `IDEA-066` uji kinerja Ethernet RFC 2544; `IDEA-067` lokalisasi sumber gangguan Wi-Fi.
+* **Gate 2 (dedup):** tidak ada entri setara di `MEMORY.md`. `IDEA-006` (alat peraga ESP32 untuk SMK) berbeda pada objek dan nilai tambah: edukasi topologi vs instrumentasi pengukuran. Tidak ada penabrak `Anti-Pattern` aktif.
+* **Risiko per ide:** `IDEA-063` butuh sampler cepat (batas resolusi); `IDEA-064` butuh sumber PoE + PD nyata; `IDEA-065` berisiko `SOLUTION_FAILURE` karena OPM murah; `IDEA-066` **standar RFC 2544 belum terverifikasi** (halaman 404) sehingga seluruh angka wajib ditahan; `IDEA-067` paling rentan `SOLUTION_FAILURE` karena aplikasi Wi-Fi Analyzer gratis.
+* **Yang sudah terbaca dari sumber (bukan karangan):** rumus dan polaritas pantulan TDR serta velocity factor ±0,66; kelas PSE/PD 802.3af/at/bt, resistansi pasangan 20 Ω (Cat3)/12,5 Ω (Cat5), deteksi 19-26,5 kΩ; kelas redaman G.984 A-D (5-35 dB) dan splitter 16-64 pelanggan; spasi kanal 1/6/11 25 MHz vs okupansi DSSS 22 MHz.
+* **Hitungan sendiri (dapat direproduksi):** resolusi TDR 10 ns ≈ 1 m; jatuh tegangan 12,5 Ω × 0,6 A = 7,5 V; loss splitter 1:32 = 10log10(32) ≈ 15,05 dB; FSPL 2,437 GHz pada 1 m ≈ 40,2 dB.
+* **Sinkronisasi:** laporan diregenerasi dari registry (total 61 ide).
 
