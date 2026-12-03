@@ -5,13 +5,13 @@ Tanggal    : 2026-12-03
 ================================================================================
 
 1. RINGKASAN STATUS IDE
-   - Total Ide Terdaftar        : 67
-   - FAILED_ARCHIVED            : 6 (IDEA-001, IDEA-002, IDEA-013, IDEA-020, IDEA-028, IDEA-048)
+   - Total Ide Terdaftar        : 68
+   - FAILED_ARCHIVED            : 12 (IDEA-001, IDEA-002, IDEA-013, IDEA-020, IDEA-028, IDEA-048, IDEA-068, IDEA-069, IDEA-070, IDEA-071, IDEA-072, IDEA-073)
    - BLOCKED_PENDING_EVIDENCE   : 20 (IDEA-006, IDEA-014, IDEA-016, IDEA-022, IDEA-023, IDEA-025, IDEA-029, IDEA-030, IDEA-031, IDEA-032, IDEA-033, IDEA-034, IDEA-035, IDEA-036, IDEA-038, IDEA-040, IDEA-042, IDEA-049, IDEA-051, IDEA-052)
    - EVALUATING                 : 24 (IDEA-037, IDEA-039, IDEA-041, IDEA-043, IDEA-044, IDEA-045, IDEA-046, IDEA-047, IDEA-050, IDEA-053, IDEA-054, IDEA-055, IDEA-056, IDEA-057, IDEA-058, IDEA-059, IDEA-060, IDEA-061, IDEA-062, IDEA-063, IDEA-064, IDEA-065, IDEA-066, IDEA-067)
    - REVISING                   : 3 (IDEA-019, IDEA-021, IDEA-027)
    - VALIDATED_ACTIVE           : 5 (IDEA-015, IDEA-017, IDEA-018, IDEA-024, IDEA-026)
-   - DRAFT                      : 8 (IDEA-004, IDEA-005, IDEA-068, IDEA-069, IDEA-070, IDEA-071, IDEA-072, IDEA-073)
+   - DRAFT                      : 3 (IDEA-004, IDEA-005, IDEA-075)
    - SUPERSEDED                 : 1 (IDEA-003)
 
 --------------------------------------------------------------------------------
@@ -383,41 +383,47 @@ Tanggal    : 2026-12-03
   Bukti   : [Iterasi 0 - EVALUATING]: Tes 4 sebagian terpenuhi — spasi kanal 1/6/11 (25 MHz, okupansi DSSS 22 MHz) dan sifat kanal 5 GHz yang bersebelahan tanpa tumpang tindih sudah dibaca dari sumber; FSPL dihitung sendiri (2.437 GHz, 1 m ~ 40,2 dB). Tes 2: risiko SOLUTION_FAILURE tinggi karena aplikasi gratis sudah memberi RSSI; pembeda wajib pada estimasi POSISI dengan error terukur, bukan pada tampilan spektrum.
   Syarat  : (1) AP pengganggu dengan posisi diketahui sebagai ground truth; (2) antena direksional dengan pola radiasi terdokumentasi; (3) lahan uji dengan denah terukur; (4) kriteria lulus: error lokalisasi dalam meter, bukan klaim 'akurat'.
 
-[IDEA-068] (Kesehatan / Geriatri) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: AWGS 2019 (Chen 2020, JAMDA); Setiati 2025 (Front Med); Halilintar 2026 (Belitung Nurs J)
+[IDEA-068] (Kesehatan / Geriatri) - Status: FAILED_ARCHIVED | Iterasi: 0/3 | Sync: SYNCED | Ref: MISTAKE-009
   Judul   : Rancang Bangun Dinamometer Genggam dengan Lebar Pegangan Disetel dan Karakterisasi Galat untuk Skrining Sarkopenia Lansia Indonesia
   Konteks : Bukan 'belum ada alat murah' - Camry terbukti r=0,97-0,99 vs Jamar. Celahnya: lebar pegangan tidak dapat disetel (menurunkan reliabilitas), tidak ada kalibrasi lapangan tertelusur, dan galat belum dikarakterisasi untuk lansia Indonesia, sementara ambang batasnya sedang direvisi (28/18 kg AWGS vs 21,15/14,34 kg usulan Indonesia).
-  Bukti   : [Iterasi 0 - DRAFT + DATA]: Data dari abstrak Europe PMC: possible sarcopenia Indonesia 51,1% (n=1.598, ILAS 2023, DOI 10.33546/bnj.4368); ambang Indonesia 21,15/14,34 kg (DOI 10.3389/fmed.2025.1536848); GripAble = 63,3% Jamar, beda 9,44 kg (DOI 10.1177/17589983251322537); Camry r=0,97/0,99 (DOI 10.1016/j.jham.2025.100291) - artinya klaim 'belum ada alat murah' SALAH; lebar pegangan tetap menurunkan reliabilitas (DOI 10.1177/17589983251347238); lebar 4-7 cm mengubah gaya (DOI 10.1177/001872089303500311). Estimasi komponen Rp 1,26 jt. Judul dipangkas ke 16 kata (batas PKM 20). Belum dievaluasi 4 Tes.
-  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; PDF primer AWGS 2019 dan protokol ASHT diperoleh; dinamometer referensi tersedia untuk Bland-Altman; anak timbangan kelas M1/M2 tersedia.
+  Bukti   : [Iterasi 0 - AUDIT 2026-12-04 -> FAILED_ARCHIVED]: Dinamometer murah sudah ada dan akurat: Camry r=0,97 (dominan) dan 0,99 (non-dominan) vs Jamar (DOI 10.1016/j.jham.2025.100291). Klaim 'belum ada alat murah' salah, sehingga pembeda harga gugur. Lihat MISTAKE-009.
+  Syarat  : Lihat MISTAKE-009
 
-[IDEA-069] (Kesehatan / Fungsi Paru) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: ATS/ERS Standardisation of Spirometry (verifikasi); kalibrasi volumetrik syringe
+[IDEA-069] (Kesehatan / Fungsi Paru) - Status: FAILED_ARCHIVED | Iterasi: 0/3 | Sync: SYNCED | Ref: MISTAKE-010
   Judul   : Rancang Bangun Spirometer Portabel Berbasis Sensor Tekanan Diferensial untuk Pengukuran FEV1, FVC, dan Rasio FEV1/FVC dengan Validasi Volumetrik
   Konteks : Spirometer klinis mahal dan langka di FKTP; alat mandiri murah tidak memenuhi kriteria keberterimaan manuver sehingga hasilnya tidak dapat dipakai untuk keputusan.
-  Bukti   : [Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (NEUMASCOPE baris 100; skrining napas baris 60). Estimasi komponen Rp 1,51 jt. Validasi: kalibrasi volumetrik injeksi udara terukur. Batasan dinyatakan: tanpa nilai prediksi populasi Indonesia; TIDAK menegakkan diagnosis. Belum dievaluasi 4 Tes.
-  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: izin etik; akses spirometer referensi (ideal) atau kesediaan membatasi klaim pada akurasi volumetrik; teks ATS/ERS diperoleh.
+  Bukti   : [Iterasi 0 - AUDIT 2026-12-04 -> FAILED_ARCHIVED]: Rancangan identik sudah dipublikasikan: 'A frugal arduino-based spirometer' memakai Arduino + sensor tekanan diferensial + Venturi 3D print, FEV1 ICC 0,97 vs spirometer CE (DOI 10.3389/fbioe.2025.1664127). Preprint serupa juga ada (DOI 10.21203/rs.3.rs-6812011/v1). Lihat MISTAKE-010.
+  Syarat  : Lihat MISTAKE-010
 
-[IDEA-070] (Manufaktur / Pengujian Material) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: ASTM D638, ASTM D2990, ISO 527 (verifikasi); kalibrasi beban mati
+[IDEA-070] (Manufaktur / Pengujian Material) - Status: FAILED_ARCHIVED | Iterasi: 0/3 | Sync: SYNCED | Ref: MISTAKE-011
   Judul   : Rancang Bangun Alat Uji Tarik Mini Berbiaya Rendah Berbasis Load Cell dan Motor Stepper untuk Karakterisasi Kekuatan Spesimen Cetak 3D
   Konteks : UTM berharga ratusan juta sehingga lab kecil/SMK tidak dapat menguji; kualitas cetak 3D dinilai visual, bukan mekanis. Pola paling langsung dari judul pkmKC.txt baris 13 (alat karakterisasi polimer terjangkau).
-  Bukti   : [Iterasi 0 - DRAFT]: Kandidat TA. Estimasi komponen Rp 2,24 jt (paling dekat plafon). Validasi: beban mati + dial indicator + uji silang UTM sekali. Risiko: kekakuan rangka & backlash leadscrew. Belum dievaluasi 4 Tes.
-  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: akses bengkel/rangka kaku; akses UTM minimal sekali untuk uji silang; teks ASTM D638 diperoleh.
+  Bukti   : [Iterasi 0 - AUDIT 2026-12-04 -> FAILED_ARCHIVED]: Rancangan hampir identik sudah dipublikasikan: 'Economically viable electromechanical tensile testing equipment' memakai Arduino Nano + load cell + displacement sensor + motorized linear stage (HardwareX 2024, DOI 10.1016/j.ohx.2024.e00546). Perangkat mikro-kompresi <USD 1500 juga ada (DOI 10.1016/j.ohx.2025.e00738). Lihat MISTAKE-011.
+  Syarat  : Lihat MISTAKE-011
 
-[IDEA-071] (Agrikultur / Sensor Optik) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: Metode ekstraksi klorofil (Arnon/DMSO, verifikasi); spektrofotometer lab
+[IDEA-071] (Agrikultur / Sensor Optik) - Status: FAILED_ARCHIVED | Iterasi: 0/3 | Sync: SYNCED | Ref: MISTAKE-012
   Judul   : Rancang Bangun Klorofilmeter Optik Dua Panjang Gelombang Berbiaya Rendah dengan Kompensasi Hamburan untuk Estimasi Indeks Klorofil Daun
   Konteks : Penilaian status nitrogen bergantung pada warna daun (subjektif) atau klorofilmeter komersial yang mahal; daun bukan larutan sehingga wajib koreksi hamburan dengan kanal referensi NIR.
-  Bukti   : [Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (CERCO-SMART baris 66; AGRIVISION baris 123). Estimasi komponen Rp 1,41 jt + bahan habis lab. Validasi: kurva kalibrasi terhadap ekstraksi klorofil. Risiko utama: ketergantungan total pada akses spektrofotometer. Belum dievaluasi 4 Tes.
-  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: akses spektrofotometer + izin pelarut; protokol ekstraksi dan komoditas uji ditetapkan; jumlah ulangan biologis direncanakan.
+  Bukti   : [Iterasi 0 - AUDIT 2026-12-04 -> FAILED_ARCHIVED]: Detektor low-cost CabD dengan 650/700/900 nm mencapai akurasi 93,86%/90,24% in situ (DOI 10.3389/fpls.2026.1887710); PhotoFolia smartphone MAE 1,2 unit SPAD. Celah 'hanya alat mahal' gugur. Lihat MISTAKE-012.
+  Syarat  : Lihat MISTAKE-012
 
-[IDEA-072] (Energi / Uji Kinerja Termal) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: Water Boiling Test (verifikasi); ISO 19867-1 (verifikasi); neraca massa-energi
+[IDEA-072] (Energi / Uji Kinerja Termal) - Status: FAILED_ARCHIVED | Iterasi: 0/3 | Sync: SYNCED | Ref: MISTAKE-013
   Judul   : Rancang Bangun Rig Uji Kinerja Termal Kompor Biomassa Rumah Tangga Berbasis Neraca Massa dan Energi untuk Pengukuran Efisiensi yang Dapat Diulang
   Konteks : Klaim 'kompor lebih hemat' tidak didukung angka yang dapat diulang; WBT manual bergantung pelaksana. Rig mengotomatisasi pencatatan massa bahan bakar, massa air, dan suhu.
-  Bukti   : [Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (gasifier sekam baris 79; ADEM pendinginan pasif baris 111). Estimasi komponen Rp 1,61 jt. Validasi: uji keterulangan + perbandingan dua kompor + cek neraca energi. Paling mandiri (tanpa etik/lab khusus); kebaruan paling rendah. Belum dievaluasi 4 Tes.
-  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: ruang uji berventilasi + APD; neraca 1 g dan termokopel terkalibrasi; akses oven untuk kadar air bahan bakar; teks WBT/ISO 19867-1 diperoleh.
+  Bukti   : [Iterasi 0 - AUDIT 2026-12-04 -> FAILED_ARCHIVED]: Pencarian khusus tidak menemukan satu pun dokumen pendukung untuk celah yang diklaim; ide hanya menyentuh satu besaran dan tidak punya dasar celah yang dinyatakan sumber. Gugur karena ketiadaan bukti, bukan karena ada bukti kegagalan. Lihat MISTAKE-013.
+  Syarat  : Lihat MISTAKE-013
 
-[IDEA-073] (Kesehatan / Geriatri) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: AWGS 2019 (Chen 2020): grip <28/18 kg, 5x chair stand >=12 s, 6 m walk <1,0 m/s
+[IDEA-073] (Kesehatan / Geriatri) - Status: FAILED_ARCHIVED | Iterasi: 0/3 | Sync: SYNCED | Ref: MISTAKE-014
   Judul   : Rancang Bangun Stasiun Skrining Tiga Komponen Sarkopenia Berbasis Sensor untuk Lansia di Posyandu
   Konteks : AWGS 2019 mensyaratkan tiga uji fungsional, tetapi posyandu hanya punya tensimeter, timbangan, dan pengukur tinggi; ketiga uji umumnya tidak dijalankan. Dinamometer murah sudah terbukti akurat (Camry r=0,97-0,99 vs Jamar), dan instrumentasi berdiri-duduk otomatis juga sudah ada (FTSS depth camera r=0,813), sehingga novelty bukan pada sensor, melainkan pada: tanpa kamera, tanpa laptop, <~Rp 2,5 jt, dioperasikan kader, dan mengeluarkan KEPUTUSAN rujukan (mengurangi beban pengetahuan) alih-alih angka mentah.
-  Bukti   : [Iterasi 0 - DRAFT]: Kandidat alternatif yang lebih kuat untuk PKM-KC. Tiga komponen AWGS dari abstrak Chen 2020 (DOI 10.1016/j.jamda.2019.12.012). Estimasi komponen Rp 2,12 jt; tiap item < Rp 1 jt (patuh aturan RAB PKM). Ground truth: beban mati untuk gaya, video 60 fps untuk waktu, meteran untuk jarak. Risiko: sensor IR lintasan 6 m rawan salah picu. Belum dievaluasi 4 Tes. [Iterasi 0 - UJI ULANG KRITIS]: klaim 'belum ada' SALAH SEBAGIAN. Instrumentasi otomatis uji berdiri-duduk sudah tervalidasi: depth camera FTSS r=0,813 vs terapis (DOI 10.1177/09287329261445778); markerless 2D RGB ICC 0,781-0,972 (DOI 10.3791/73504); platform multi-modal 83 lansia (DOI 10.3390/geriatrics11060158). Celah yang sah hanya: tanpa kamera, tanpa laptop, <~Rp 2,5 jt, dioperasikan kader, tervalidasi protokol AWGS 2019. Hambatan utama nyatanya BUKAN perangkat: hanya 39,1% dokter mau skrining, hambatan biaya & pengetahuan (DOI 10.47895/amp.v60i15.13689). Framing yang bertahan: alat menjual KEPUTUSAN bukan angka (mengurangi beban pengetahuan) + pengukuran waktu otomatis (beban waktu).
-  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: izin etik + subjek lansia; lintasan 6 m datar; beban mati M1/M2; kamera 60 fps untuk ground truth waktu; verifikasi PDF primer AWGS 2019.
+  Bukti   : [Iterasi 0 - AUDIT 2026-12-04 -> FAILED_ARCHIVED]: Instrumentasi otomatis uji berdiri-duduk sudah tervalidasi: depth camera FTSS r=0,813 vs terapis tersamar (DOI 10.1177/09287329261445778); markerless 2D RGB ICC 0,781-0,972 (DOI 10.3791/73504); platform multi-modal 83 lansia (DOI 10.3390/geriatrics11060158). Lihat MISTAKE-014.
+  Syarat  : Lihat MISTAKE-014
+
+[IDEA-075] (Pascapanen / Penyimpanan Hermetik) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: Celah dinyatakan tinjauan (DOI 10.1016/j.heliyon.2025.e42347); NDIR CO2; ISO 19867-1 (tidak dipakai)
+  Judul   : Rancang Bangun Perangkat Pemantau CO2 Berbiaya Rendah untuk Deteksi Dini Kebocoran Kantong Penyimpanan Hermetik Gabah
+  Konteks : Kebocoran kecil kantong hermetik tidak terlihat dari luar, dan penurunan laju kenaikan CO2 adalah tanda paling awal kegagalan penyimpanan. Tinjauan sistem pemantauan gabah atmosfer termodifikasi MENYATAKAN celah praktis untuk kantong hermetik diperkaya CO2 (DOI 10.1016/j.heliyon.2025.e42347). Pengguna = pengelola gudang/koperasi yang punya anggaran dan kewenangan tindak lanjut, berbeda dari IDEA-048 (MISTAKE-008).
+  Bukti   : [Iterasi 0 - DRAFT]: Kandidat pengganti setelah audit 068-073. Celah TIDAK disimpulkan dari pencarian kosong, melainkan dinyatakan sumber (DOI 10.1016/j.heliyon.2025.e42347). Estimasi komponen Rp 1,36 jt; tiap item < Rp 1 jt. Validasi: kalibrasi gas standar + kebocoran terkontrol (lubang jarum terkalibrasi) + uji lapangan kantong utuh vs bocor. Risiko: waktu pengamatan berminggu-minggu; tidak ada CO2 referensi bersertifikat. Belum dievaluasi 4 Tes.
+  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: akses gudang/koperasi penyimpanan hermetik; gas standar CO2 atau sensor referensi pinjaman; kantong hermetik + gabah untuk uji lapangan; durasi pengamatan memadai; wawancara pengelola gudang.
 
 --------------------------------------------------------------------------------
 3. ARSIP KEGAGALAN AKTIF (MISTAKES.md)

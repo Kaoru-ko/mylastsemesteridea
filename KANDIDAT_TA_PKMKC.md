@@ -8,6 +8,23 @@
 
 ## 0. Catatan Kejujuran Sebelum Membaca
 
+> ### ⚠️ AUDIT 2026-12-04 — TIGA DARI LIMA KANDIDAT LAMA HARUS DIBUANG
+>
+> Setelah pengguna meminta ide yang bebas dari kesalahan seperti 068/073, saya menjalankan prosedur yang benar: **cari dulu apa yang sudah ada, baru usulkan**. Hasilnya menghapus sebagian besar dokumen ini.
+>
+> | ID | Status | Alasan |
+> |---|---|---|
+> | `IDEA-068` | **GUGUR** | Dinamometer murah sudah ada & akurat (Camry r=0,97–0,99) |
+> | `IDEA-069` | **GUGUR** | "A frugal arduino-based spirometer" — **Arduino + sensor tekanan diferensial + 3D print + Venturi**, FEV1 ICC 0,97 vs spirometer CE (DOI `10.3389/fbioe.2025.1664127`). Ini rancangan saya, sudah dipublikasikan 2025 |
+> | `IDEA-070` | **GUGUR** | "Economically viable electromechanical tensile testing equipment" — Arduino Nano + load cell + motorized linear stage, **persis** rancangan saya (HardwareX 2024, DOI `10.1016/j.ohx.2024.e00546`) |
+> | `IDEA-071` | **GUGUR** | CabD low-cost detector 650/700/900 nm, akurasi 93,86%/90,24% (DOI `10.3389/fpls.2026.1887710`); PhotoFolia smartphone MAE 1,2 SPAD |
+> | `IDEA-072` | **GUGUR** | Hanya menyentuh satu besaran; match assessment menghasilkan nol dokumen → ide tidak punya pendukung, bukan bukti celah |
+> | `IDEA-073` | **GUGUR** | Depth-camera FTSS r=0,813 sudah tervalidasi |
+>
+> **Pelajaran yang saya terapkan sekarang:** ide yang baik **tidak** dibuktikan oleh "saya tidak menemukan yang serupa". Ketidakhadiran bukti **bukan** bukti ketiadaan. Untuk dokumen ini, setiap kandidat baru wajib punya **satu celah yang disebutkan secara eksplisit oleh sumber** — bukan celah yang saya simpulkan dari pencarian kosong.
+>
+> Kandidat baru: **`IDEA-075`** (§10), dengan celah yang dinyatakan sumbernya sendiri.
+
 1. **`WebSearch` di sesi ini mengembalikan hasil kosong.** Karena itu **tidak ada satu pun harga komponen di dokumen ini yang terverifikasi.** Semua angka RAB adalah **estimasi kelas komponen**, bukan hasil pengecekan toko. Wajib dicek ulang di marketplace/toko lokal sebelum dipakai di proposal.
 2. **`pkmKC.txt` hanya berisi judul**, tanpa metode, luaran, atau bukti teknis. Judul yang lolos dana di sana **bukan bukti** bahwa turunannya akan lolos. Yang bisa diambil dari file itu hanya **pola**.
 3. **Standar teknis** (ASTM/ISO/IEEE/AWGS/ATS-ERS) yang dirujuk di bawah **belum diverifikasi teksnya** di sesi ini. Semua ditandai `[verifikasi]`. Tidak ada nomor standar yang dikarang; yang ditulis adalah standar yang memang dikenal ada.
@@ -696,3 +713,85 @@ Dengan framing itu, `IDEA-073` menyentuh **dua** hambatan (alat **dan** pengetah
 - **Belum ada 4 Tes Kegagalan penuh.** Status tetap `DRAFT` sampai evaluasi dilakukan.
 - **Semua standar bertanda `[verifikasi]`** belum dibaca teksnya di sesi ini.
 - **Semua harga adalah estimasi**, bukan hasil pengecekan toko.
+
+---
+
+## 10. `IDEA-075` — Pemantauan Penyimpanan Hermetik dengan Sinyal CO2
+
+### 10.1 Mengapa kandidat ini berbeda
+
+Saya berhenti memakai aturan **"saya tidak menemukan yang serupa, jadi ini celah."** Aturan itu yang membuat 068–073 gugur. Untuk kandidat ini, celahnya **disebutkan oleh sumbernya sendiri**.
+
+Sebuah tinjauan sistem pemantauan gabah dalam atmosfer termodifikasi **menyatakan secara eksplisit adanya celah praktis untuk kantong hermetik yang diperkaya CO2** (DOI `10.1016/j.heliyon.2025.e42347`). Jadi bukan saya yang menyimpulkan celah itu — sumbernya yang menyatakan.
+
+### 10.2 Latar belakang
+
+Penyimpanan hermetik (kantong plastik multilapis kedap) memperpanjang masa simpan gabah dengan menekan kadar oksigen dan menaikkan kadar CO2 akibat respirasi serangga dan biji. Dalam praktiknya:
+
+1. **Kantong bocor sangat umum**, dan kebocoran kecil tidak terlihat dari luar.
+2. **Tanda kegagalan yang paling murah adalah CO2** — bila kadar CO2 tidak naik sebagaimana mestinya, kantong atau segelnya gagal.
+3. Namun **belum ada sistem pemantauan CO2 berbiaya rendah yang praktis untuk kantong hermetik** — persis celah yang dinyatakan tinjauan di atas.
+
+### 10.3 Perbedaan dari ide gabah yang sudah gagal
+
+**Ini penting, karena `IDEA-048` sudah gagal dengan `MISTAKE-008`.** Perbedaannya bersifat mendasar, bukan kosmetik:
+
+| Aspek | `IDEA-048` (gagal) | `IDEA-075` (baru) |
+|---|---|---|
+| Pengguna | Petani kecil perorangan | **Pengelola gudang/koperasi/BULOG penyimpanan** |
+| Anggaran | Tidak punya | Punya anggaran operasional penyimpanan |
+| Keputusan | Tidak berwenang | **Berwenang** menghentikan pemakaian kantong, menjemur ulang, mengganti |
+| Nilai | Menggantikan penjemuran gratis | **Deteksi kegagalan yang tidak terlihat** |
+| Anti-pattern `MISTAKE-008` | Dilanggar (pengguna tanpa anggaran) | **Dipatuhi** (payer = operator gudang) |
+
+`IDEA-040` (hotspot silo) juga berbeda: objek silo curah dengan sensor suhu berlapis, bukan kantong hermetik dengan sinyal CO2.
+
+### 10.4 Judul
+
+> **Rancang Bangun Perangkat Pemantau CO2 Berbiaya Rendah untuk Deteksi Dini Kebocoran Kantong Penyimpanan Hermetik Gabah** — **18 kata**
+
+### 10.5 Abstrak
+
+> Penyimpanan hermetik, yaitu penyimpanan gabah dalam kantong plastik multilapis kedap, menekan kerusakan dengan menghambat masuknya oksigen sehingga kadar CO2 di dalam kantong naik akibat respirasi serangga dan biji. Dalam praktiknya kebocoran kecil pada kantong atau segel tidak terlihat dari luar, dan penurunan kadar CO2 merupakan tanda paling awal kegagalan penyimpanan. Tinjauan sistem pemantauan gabah dalam atmosfer termodifikasi menyatakan bahwa pemantauan praktis untuk kantong hermetik yang diperkaya CO2 masih terbatas, terutama karena perangkat yang tersedia tidak dirancang untuk kondisi tersebut. Penelitian ini merancang bangun perangkat pemantau CO2 berbiaya rendah untuk kantong hermetik skala gudang kecil, terdiri atas sensor CO2 nondispersif inframerah, sensor suhu dan kelembapan sebagai koreksi, mikrokontroler dengan pencatatan waktu, serta antarmuka pelaporan sederhana yang memberi peringatan bila laju kenaikan CO2 lebih rendah daripada yang diharapkan. Validasi dilakukan dalam tiga tahap: kalibrasi sensor CO2 terhadap gas standar, uji respons terhadap kantong dengan kebocoran terkontrol pada beberapa ukuran lubang, dan uji lapangan pada kantong hermetik berisi gabah selama periode penyimpanan untuk membandingkan pola CO2 antara kantong utuh dan kantong bocor. Penelitian dibatasi pada deteksi kebocoran melalui sinyal CO2 dan tidak menilai efektivitas pengendalian hama. Luaran yang ditargetkan adalah prototipe terkalibrasi, prosedur uji kebocoran terkontrol, dan laporan karakterisasi ambang deteksi.
+
+### 10.6 Kesulitan teknis
+
+| Kesulitan | Mengapa sulit | Penanganan |
+|---|---|---|
+| Sensor CO2 NDIR | Sensor murah punya drift dan bergantung suhu/tekanan | Kompensasi suhu dan tekanan; kalibrasi gas standar; sebutkan ketidakpastiannya |
+| Kadar CO2 naik lambat | Bisa butuh hari hingga minggu; bukan pengukuran instan | Logging jangka panjang, bukan pengukuran sesaat |
+| Kebocoran terkontrol | Harus bisa dibuat berulang dengan ukuran yang diketahui | Lubang jarum terkalibrasi atau katup mikro; dokumentasikan tiap ukuran |
+| Variasi biologis | Laju respirasi bergantung kadar air, suhu, dan populasi serangga | Ukur dan laporkan suhu serta kadar air sebagai kovariat |
+| Kondisi lapangan | Gudang panas, berdebu, kantong bertumpuk | Enclosure, penyegelan sensor, penempatan probe |
+| Klaim | Mudah tergoda mengklaim "mendeteksi kerusakan gabah" | Batasi pada **deteksi kebocoran**, bukan prediksi kerusakan |
+
+### 10.7 RAB
+
+| Komponen | Fungsi | Estimasi |
+|---|---|---|
+| Sensor CO2 NDIR (mis. MH-Z19/SCD30) | Elemen ukur utama | Rp 350.000 |
+| Sensor suhu & RH | Koreksi pembacaan | Rp 60.000 |
+| Mikrokontroler + logger SD + RTC | Akuisisi & log | Rp 140.000 |
+| Tampilan LCD/OLED | Monitoring lokal | Rp 80.000 |
+| Baterai + regulator | Daya portabel | Rp 120.000 |
+| Probe/port sampling + selang + filter | Pengambilan gas dari kantong | Rp 150.000 |
+| Pompa sampling mikro | Sirkulasi gas | Rp 120.000 |
+| Enclosure + penyegel | Ketahanan lapangan | Rp 150.000 |
+| Bahan uji kebocoran (jarum, katup mikro, fitting) | **Ground truth** | Rp 100.000 |
+| PCB, kabel, konektor, misc | Perakitan | Rp 90.000 |
+| **TOTAL** | | **± Rp 1.360.000** |
+
+### 10.8 Batasan yang harus diakui
+
+- **Tidak ada sensor CO2 bersertifikat sebagai referensi.** Kalibrasi bergantung pada gas standar atau alat pinjaman; harus dinyatakan.
+- **Waktu pengamatan panjang.** Uji lapangan bisa memakan minggu; ini risiko jadwal TA.
+- **Tidak menjawab "apakah gabah rusak"**, hanya "apakah kantong bocor".
+- **Kebutuhan lapangan belum saya wawancarai.** Celah dinyatakan oleh tinjauan, bukan oleh pengelola gudang. Wawancara tetap wajib.
+
+### 10.9 Esensi
+
+> Membuat alarm kebocoran yang tidak bisa dilihat mata, untuk penyimpanan yang kegagalannya baru ketahuan saat gabah sudah rusak.
+
+**Kekuatan:** celah dinyatakan sumbernya sendiri; pengguna punya anggaran dan kewenangan (berbeda dari `MISTAKE-008`); biaya rendah; pola instrumen sesuai `pkmKC.txt`.
+
+**Kelemahan:** waktu pengamatan panjang, tidak ada referensi bersertifikat, dan kontribusinya lebih sempit daripada "sistem monitoring gabah" yang sudah banyak.

@@ -67,12 +67,13 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 | IDEA-065 | [Jaringan / FTTH] Verifikator Anggaran Redaman GPON G.984 | EVALUATING | 0/3 | SYNCED | ITU-T G.984; loss splitter 10log10(N); IEC 61300-3-4 (verifikasi) |
 | IDEA-066 | [Jaringan / Kinerja] Uji Ethernet Portabel RFC 2544 | EVALUATING | 0/3 | SYNCED | RFC 2544, IEEE 1588 PTP (verifikasi) |
 | IDEA-067 | [Jaringan / Nirkabel] Lokalisasi Sumber Gangguan Wi-Fi Multi-Titik | EVALUATING | 0/3 | SYNCED | Rencana kanal 1/6/11; FSPL (hitungan sendiri); IEEE 802.11 (verifikasi) |
-| IDEA-068 | [Kesehatan / Geriatri] Dinamometer Genggam Lebar Pegangan Disetel + Karakterisasi Galat | DRAFT | 0/3 | SYNCED | AWGS 2019 (Chen 2020); Setiati 2025; Halilintar 2026 |
-| IDEA-073 | [Kesehatan / Geriatri] Stasiun Skrining Tiga Komponen Fungsional AWGS Portabel | DRAFT | 0/3 | SYNCED | AWGS 2019 (grip, 5x chair stand >=12 s, 6 m walk <1,0 m/s) |
-| IDEA-069 | [Kesehatan / Paru] Spirometer Portabel FEV1/FVC Validasi Volumetrik | DRAFT | 0/3 | SYNCED | ATS/ERS (verifikasi); syringe kalibrasi |
-| IDEA-070 | [Manufaktur / Uji Material] Alat Uji Tarik Mini Spesimen Cetak 3D | DRAFT | 0/3 | SYNCED | ASTM D638, D2990, ISO 527 (verifikasi) |
-| IDEA-071 | [Agrikultur / Optik] Klorofilmeter Dua Panjang Gelombang | DRAFT | 0/3 | SYNCED | Ekstraksi klorofil (Arnon/DMSO, verifikasi) |
-| IDEA-072 | [Energi / Termal] Rig Uji Efisiensi Kompor Biomassa (WBT) | DRAFT | 0/3 | SYNCED | Water Boiling Test, ISO 19867-1 (verifikasi) |
+| IDEA-068 | [Kesehatan / Geriatri] Dinamometer Genggam Lebar Pegangan Disetel + Karakterisasi Galat | FAILED_ARCHIVED | 0/3 | SYNCED | MISTAKE-009 |
+| IDEA-073 | [Kesehatan / Geriatri] Stasiun Skrining Tiga Komponen Fungsional AWGS Portabel | FAILED_ARCHIVED | 0/3 | SYNCED | MISTAKE-014 |
+| IDEA-069 | [Kesehatan / Paru] Spirometer Portabel FEV1/FVC Validasi Volumetrik | FAILED_ARCHIVED | 0/3 | SYNCED | MISTAKE-010 |
+| IDEA-070 | [Manufaktur / Uji Material] Alat Uji Tarik Mini Spesimen Cetak 3D | FAILED_ARCHIVED | 0/3 | SYNCED | MISTAKE-011 |
+| IDEA-071 | [Agrikultur / Optik] Klorofilmeter Dua Panjang Gelombang | FAILED_ARCHIVED | 0/3 | SYNCED | MISTAKE-012 |
+| IDEA-072 | [Energi / Termal] Rig Uji Efisiensi Kompor Biomassa (WBT) | FAILED_ARCHIVED | 0/3 | SYNCED | MISTAKE-013 |
+| IDEA-075 | [Pascapanen / Hermetik] Pemantau CO2 Deteksi Kebocoran Kantong Hermetik Gabah | DRAFT | 0/3 | SYNCED | Celah dinyatakan tinjauan (DOI 10.1016/j.heliyon.2025.e42347) |
 
 ---
 
@@ -157,6 +158,19 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
   * [Iterasi 0 - EVALUATING -> BLOCKED_PENDING_EVIDENCE]: Audit awal 4 Tes menemukan: (1) Belum ada bukti masalah lapangan/kurikulum SMK target; (2) Konsep 'ESP32 seperti router' berisiko miskonsepsi routing & kalah dari simulator gratis (Packet Tracer/GNS3) maupun MikroTik (risiko `SOLUTION_FAILURE` seperti `MISTAKE-002`); (3) Risiko interferensi kanal Wi-Fi 2.4 GHz & batas SoftAP saat dipakai massal di kelas (`FEASIBILITY_FAILURE`); (4) Aspek keamanan jaringan masih bayangan mentah tanpa standar kurikulum (dicegah dari `HALLUCINATED_SOLUTION`).
   * [Iterasi 0 - UPDATE BUKTI LAPANGAN -> TETAP BLOCKED_PENDING_EVIDENCE]: Bukti lapangan baru dicatat: (a) Testimoni alumni SMKN 5 Kota Madiun (TKJ) bahwa praktik topologi & keamanan jaringan hanya menggunakan simulasi komputer & MikroTik tanpa alat peraga fisik; (b) Observasi langsung di SMK Swasta PGRI 1 Candiboko menemukan 0 alat peraga, hanya 1 lab kecil berisi 16 PC (Core i5 Gen 3, RAM 6 GB) yang tidak memadai untuk simulator virtualisasi berat (GNS3/EVE-NG), namun sekolah tersebut berjurusan RPL. Celah tersisa: (1) Risiko salah sasaran kurikulum jika objek uji hanya berjurusan RPL; (2) Belum ada silabus/CP resmi & wawancara guru; (3) Desain teknis mitigasi interferensi Wi-Fi 2.4 GHz (16+ node), eliminasi miskonsepsi 'ESP32 seperti router', dan spesifikasi modul keamanan jaringan belum ditetapkan.
 * **Unblock_Trigger / Re-eval_Ref:** (1) Verifikasi kesesuaian silabus/CP SMK target (pastikan apakah materi topologi & keamanan jaringan fisik masuk CP RPL di SMK PGRI 1 Candiboko, atau tetapkan SMKN 5 Kota Madiun / SMK jurusan TKJ sebagai objek utama); (2) Wawancara terstruktur dengan guru pengampu lab mengenai kendala pemahaman siswa pada simulasi PC/MikroTik; (3) Desain arsitektur non-router yang memitigasi interferensi kanal Wi-Fi 2.4 GHz untuk skala 16-32 siswa; (4) Spesifikasi modul praktikum keamanan jaringan terukur sesuai standar kurikulum SMK.
+* **Mistake_Ref:** N/A
+
+---
+
+##### IDEA-075
+* **Judul:** Rancang Bangun Perangkat Pemantau CO2 Berbiaya Rendah untuk Deteksi Dini Kebocoran Kantong Penyimpanan Hermetik Gabah
+* **Status:** DRAFT
+* **Sync_State:** SYNCED
+* **Iterasi Revisi:** 0/3
+* **Konteks Masalah & Kontribusi:** Kebocoran kecil pada kantong hermetik tidak terlihat dari luar, dan melambatnya kenaikan CO2 merupakan tanda paling awal kegagalan penyimpanan. Tinjauan sistem pemantauan gabah atmosfer termodifikasi menyatakan celah praktis untuk kantong hermetik diperkaya CO2 (DOI `10.1016/j.heliyon.2025.e42347`). Pengguna adalah pengelola gudang/koperasi yang punya anggaran dan kewenangan tindak lanjut — berbeda dari `IDEA-048` yang gugur karena menyasar petani tanpa anggaran (`MISTAKE-008`).
+* **Evidence_Log:**
+  * [Iterasi 0 - DRAFT]: Dibuat setelah audit yang mengarsipkan `IDEA-068`–`073`. **Celah dinyatakan oleh sumber**, bukan disimpulkan dari pencarian kosong. Estimasi komponen Rp 1,36 juta; setiap item < Rp 1 juta. Validasi: kalibrasi gas standar, kebocoran terkontrol (lubang jarum terkalibrasi), uji lapangan kantong utuh vs bocor. Risiko: waktu pengamatan berminggu-minggu dan tidak ada sensor CO2 referensi bersertifikat. Belum menjalani 4 Tes Kegagalan.
+* **Unblock_Trigger / Re-eval_Ref:** Menunggu 4 Tes Kegagalan. Prasyarat: akses gudang/koperasi penyimpanan hermetik; gas standar CO2 atau sensor referensi pinjaman; kantong hermetik + gabah untuk uji lapangan; durasi pengamatan memadai; wawancara pengelola gudang.
 * **Mistake_Ref:** N/A
 
 ---
