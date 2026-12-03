@@ -67,7 +67,7 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 | IDEA-065 | [Jaringan / FTTH] Verifikator Anggaran Redaman GPON G.984 | EVALUATING | 0/3 | SYNCED | ITU-T G.984; loss splitter 10log10(N); IEC 61300-3-4 (verifikasi) |
 | IDEA-066 | [Jaringan / Kinerja] Uji Ethernet Portabel RFC 2544 | EVALUATING | 0/3 | SYNCED | RFC 2544, IEEE 1588 PTP (verifikasi) |
 | IDEA-067 | [Jaringan / Nirkabel] Lokalisasi Sumber Gangguan Wi-Fi Multi-Titik | EVALUATING | 0/3 | SYNCED | Rencana kanal 1/6/11; FSPL (hitungan sendiri); IEEE 802.11 (verifikasi) |
-| IDEA-068 | [Kesehatan / Geriatri] Dinamometer Genggam Terkalibrasi untuk Sarkopenia | DRAFT | 0/3 | SYNCED | AWGS 2019 (verifikasi); beban mati M1/M2 |
+| IDEA-068 | [Kesehatan / Geriatri] Dinamometer Genggam Lebar Pegangan Disetel + Karakterisasi Galat | DRAFT | 0/3 | SYNCED | AWGS 2019 (Chen 2020); Setiati 2025; Halilintar 2026 |
 | IDEA-069 | [Kesehatan / Paru] Spirometer Portabel FEV1/FVC Validasi Volumetrik | DRAFT | 0/3 | SYNCED | ATS/ERS (verifikasi); syringe kalibrasi |
 | IDEA-070 | [Manufaktur / Uji Material] Alat Uji Tarik Mini Spesimen Cetak 3D | DRAFT | 0/3 | SYNCED | ASTM D638, D2990, ISO 527 (verifikasi) |
 | IDEA-071 | [Agrikultur / Optik] Klorofilmeter Dua Panjang Gelombang | DRAFT | 0/3 | SYNCED | Ekstraksi klorofil (Arnon/DMSO, verifikasi) |
@@ -204,4 +204,24 @@ Dokumen ini adalah *Single Source of Truth* untuk **seluruh IDEA-ID dan status t
 * **Catatan kejujuran yang ditulis di dokumen:** (1) `WebSearch` kosong sepanjang sesi, sehingga **semua harga adalah estimasi kelas komponen dan belum terverifikasi**; (2) seluruh standar bertanda `[verifikasi]` belum dibaca teksnya; (3) tidak ada angka prevalensi/akurasi/efisiensi yang dikarang; (4) kelima ide tetap `DRAFT` dan belum menjalani 4 Tes Kegagalan.
 * **Gate 2:** tidak ada entri setara pada masalah, objek lapangan, dan nilai tambah di `MEMORY.md`/`MISTAKES.md`; tidak ada penabrak `Anti-Pattern` aktif (`MISTAKE-002` kit edukasi murah; `MISTAKE-008` pengguna tanpa anggaran).
 * **Sinkronisasi:** laporan diregenerasi dari registry (total 66 ide).
+
+---
+
+#### 7. Catatan Sesi 2026-12-03 — Pendalaman `IDEA-068` dengan Data Nyata
+* **Perubahan arah (bukan kosmetik):** premis "alat mahal" diganti dengan premis yang didukung data, yaitu **Indonesia sedang merevisi ambang batas sarkopenia sementara selisih antar-alat ukur lebih besar daripada selisih antar-ambang.** Pembeda rancangan berpindah dari "murah" ke "lebar pegangan dapat disetel + posisi tercatat + kalibrasi lapang + Bland–Altman".
+* **Data yang berhasil diperoleh (abstrak Europe PMC, benar-benar terbaca):**
+  * Prevalensi possible sarcopenia Indonesia **51,1%** dari 1.598 lansia ILAS 2023 — Halilintar & Pujiyanto, Belitung Nurs J 2026, DOI `10.33546/bnj.4368`.
+  * Ambang khusus Indonesia **21,15 kg (pria) / 14,34 kg (wanita)** — Setiati dkk., Front Med 2025, DOI `10.3389/fmed.2025.1536848`.
+  * Ambang AWGS 2019 **<28 kg pria / <18 kg wanita** — Chen dkk., JAMDA 2020, DOI `10.1016/j.jamda.2019.12.012` (nilai dari rekam indeks, **PDF primer belum dibaca**).
+  * Selisih antar-alat **9,44 kg**, GripAble = 63,3% Jamar — DOI `10.1177/17589983251322537`.
+  * Kesepakatan antar-alat tidak stabil: Camry vs Jamar r=0,82/0,81 — DOI `10.22540/jfsf-11-101`.
+  * Tanpa lebar genggam dapat disetel → kesepakatan absolut tidak stabil — DOI `10.1177/17589983251347238`.
+  * Lebar pegangan 4–7 cm mengubah gaya genggam — DOI `10.1177/001872089303500311`.
+  * Rincian protokol posisi menaikkan nilai tercatat — DOI `10.1080/07853890.2025.2453077`.
+  * Reliabilitas test-retest alat digital ICC 0,96 (0,94–0,98) — DOI `10.1016/j.jesf.2026.200476`.
+  * Prevalensi pendukung: 45,5% (DOI `10.4235/agmr.24.0144`); 41,4% puskesmas/DM (DOI `10.3897/folmed.68.e184141`).
+* **Perhitungan yang menghubungkan bukti (dapat direproduksi):** 28 − 21,15 = 6,85 kg (selisih ambang pria); 18 − 14,34 = 3,66 kg (wanita); selisih antar-alat 9,44 kg > 6,85 kg. Inilah dasar pernyataan bahwa galat alat dapat melebihi selisih teori.
+* **Judul diperbarui** menjadi menonjolkan lebar pegangan yang dapat disetel + karakterisasi galat (bukan "berbiaya rendah").
+* **Yang masih terbuka:** EWGSOP2, teks ASHT, PDF primer AWGS 2019, dan artikel asli Bland–Altman (1986) belum dibuka — semua ditandai `[verifikasi]`. Tidak ada DOI atau angka yang dikarang.
+* **Detail lengkap:** `KANDIDAT_TA_PKMKC.md` §0b, §2.1–§2.10.
 

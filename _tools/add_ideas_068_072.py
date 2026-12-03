@@ -9,20 +9,23 @@ NEW = [
     {
         "IDEA-ID": "IDEA-068",
         "Tema": "Kesehatan / Geriatri",
-        "Judul": "Rancang Bangun Dinamometer Genggam Digital Terkalibrasi Beban Mati untuk Skrining Massal Sarkopenia pada Lansia di Posyandu",
+        "Judul": "Rancang Bangun Dinamometer Genggam Digital dengan Lebar Pegangan yang Dapat Disetel dan Karakterisasi Galat untuk Pengukuran Kekuatan Cengkeram pada Lansia Indonesia",
         "Status": "DRAFT",
         "Iterasi": "0/3",
         "Sync_State": "SYNCED",
-        "Ref_Terkait": "AWGS 2019 (ambang grip, verifikasi); EWGSOP2 (verifikasi); kalibrasi beban mati M1/M2",
+        "Ref_Terkait": "AWGS 2019 (Chen 2020, JAMDA); Setiati 2025 (Front Med); Halilintar 2026 (Belitung Nurs J)",
         "Konteks_Masalah_Kontribusi": (
-            "Dinamometer genggam klinis berharga jutaan dan langka di layanan primer, sehingga skrining sarkopenia rutin tidak "
-            "berjalan; alat mekanis murah tanpa bukti kalibrasi tidak dapat dibandingkan antar-pemeriksaan."),
+            "Akar masalah bukan sekadar harga alat, melainkan Indonesia sedang merevisi ambang batas sarkopenia (28/18 kg AWGS vs "
+            "21,15/14,34 kg usulan Indonesia) sementara selisih antar-alat ukur dilaporkan 9,44 kg - lebih besar daripada selisih "
+            "antar-ambang. Belum ada alat murah yang galatnya terkarakterisasi dan lebar pegangannya dapat disetel."),
         "Evidence_Log_Terkini": (
-            "[Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (SPORTIFY baris 12; instrumen lab terjangkau baris 13). "
-            "Estimasi komponen Rp 1,26 jt. Validasi: kalibrasi beban mati + test-retest. Belum dievaluasi 4 Tes."),
+            "[Iterasi 0 - DRAFT + DATA]: Data diperoleh dari abstrak Europe PMC: prevalensi possible sarcopenia Indonesia 51,1% "
+            "(n=1.598, ILAS 2023, DOI 10.33546/bnj.4368); ambang Indonesia 21,15/14,34 kg (DOI 10.3389/fmed.2025.1536848); "
+            "GripAble = 63,3% Jamar, beda 9,44 kg (DOI 10.1177/17589983251322537); lebar pegangan 4-7 cm mengubah gaya "
+            "(DOI 10.1177/001872089303500311). Estimasi komponen Rp 1,26 jt. Belum dievaluasi 4 Tes."),
         "Unblock_Trigger_Reeval_Ref": (
-            "Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; teks AWGS 2019 diperoleh; "
-            "anak timbangan kelas M1/M2 tersedia."),
+            "Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; PDF primer AWGS 2019 dan protokol ASHT "
+            "diperoleh; dinamometer referensi tersedia untuk Bland-Altman; anak timbangan kelas M1/M2 tersedia."),
     },
     {
         "IDEA-ID": "IDEA-069",

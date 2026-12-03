@@ -11,8 +11,19 @@
 1. **`WebSearch` di sesi ini mengembalikan hasil kosong.** Karena itu **tidak ada satu pun harga komponen di dokumen ini yang terverifikasi.** Semua angka RAB adalah **estimasi kelas komponen**, bukan hasil pengecekan toko. Wajib dicek ulang di marketplace/toko lokal sebelum dipakai di proposal.
 2. **`pkmKC.txt` hanya berisi judul**, tanpa metode, luaran, atau bukti teknis. Judul yang lolos dana di sana **bukan bukti** bahwa turunannya akan lolos. Yang bisa diambil dari file itu hanya **pola**.
 3. **Standar teknis** (ASTM/ISO/IEEE/AWGS/ATS-ERS) yang dirujuk di bawah **belum diverifikasi teksnya** di sesi ini. Semua ditandai `[verifikasi]`. Tidak ada nomor standar yang dikarang; yang ditulis adalah standar yang memang dikenal ada.
-4. **Tidak ada angka prevalensi, akurasi, atau efisiensi yang dikarang.** Di mana angka dibutuhkan tetapi belum bersumber, saya tulis "belum terverifikasi".
+4. **Tidak ada angka prevalensi, akurasi, atau efisiensi yang dikarang.** Untuk `IDEA-068`, data prevalensi Indonesia **berhasil diperoleh** dari abstrak Europe PMC dan dicatat lengkap di §2.3 beserta status verifikasinya; nilai ambang AWGS masih berasal dari rekam indeks, bukan PDF primer.
 5. Semua ide di sini berstatus **`DRAFT`** — belum dievaluasi, belum boleh diklaim layak.
+
+---
+
+## 0b. Catatan Pembaruan 068 (setelah data diperoleh)
+
+Bagian 068 telah **didalami ulang** dengan data nyata. Ada satu perubahan arah yang penting:
+
+- **Premis lama:** "sarkopenia penting, alatnya mahal." Premis ini benar tetapi **dangkal**.
+- **Premis baru (lebih kuat):** Indonesia sedang **merevisi ambang batas** sarkopenia (28/18 kg dari AWGS 2019 vs 21,15/14,34 kg usulan Indonesia), sementara **selisih antar-alat ukur dilaporkan mencapai 9,44 kg** — lebih besar daripada selisih antar-ambang yang diperdebatkan. Jadi akar masalahnya adalah **ketiadaan alat murah yang galatnya terkarakterisasi**, bukan semata harga.
+- **Konsekuensi pada rancangan:** pembeda bukan lagi "murah", melainkan **pegangan yang dapat disetel + posisi tercatat otomatis + kalibrasi lapang + analisis kesepakatan Bland–Altman**.
+- **Judul yang disarankan berubah** (lihat §2.1 versi baru di bawah): menonjolkan karakterisasi galat, bukan sekadar "berbiaya rendah".
 
 ---
 
@@ -32,40 +43,89 @@ Biaya = komponen inti saja. **Belum termasuk** kotak/enclosure, PCB custom, ongk
 
 ## 2. `IDEA-068` — Dinamometer Genggam untuk Skrining Sarkopenia
 
-### 2.1 Judul kerja (3 varian)
+### 2.1 Judul kerja (3 varian — sudah disesuaikan dengan temuan baru)
 
-1. **Rancang Bangun Dinamometer Genggam Digital Terkalibrasi Beban Mati untuk Skrining Massal Sarkopenia pada Lansia di Posyandu**
-2. **GRIPSCALE: Alat Ukur Kekuatan Cengkeram Genggam Berbasis Load Cell dengan Validasi Beban Mati dan Norma Ambang Berbasis Populasi Indonesia**
-3. **Rancang Bangun Alat Skrining Sarkopenia Portabel Berbasis Pengukuran Kekuatan Genggam dan Anthropometri untuk Kader Posyandu**
+1. **Rancang Bangun Dinamometer Genggam Digital dengan Lebar Pegangan yang Dapat Disetel dan Karakterisasi Galat untuk Pengukuran Kekuatan Cengkeram pada Lansia Indonesia** ← **rekomendasi utama**
+2. **GRIPSCALE: Dinamometer Genggam Terkalibrasi Berbasis Load Cell dengan Pencatatan Posisi Pegangan Otomatis dan Analisis Kesepakatan terhadap Alat Referensi**
+3. **Rancang Bangun Alat Ukur Kekuatan Genggam Berbiaya Rendah untuk Skrining Sarkopenia dengan Validasi Kalibrasi Beban Mati dan Reliabilitas Test-Retest pada Kader Posyandu**
 
-### 2.2 Latar belakang — mengapa mendesak
+**Alasan perubahan:** varian lama ("…Berbiaya Rendah…") menjual harga sebagai pembeda. Itu lemah, karena produk murah sudah banyak. Varian baru menjual **karakterisasi galat, lebar pegangan yang dapat disetel, dan pencatatan posisi** — tiga hal yang justru menjadi akar masalah pada data yang baru diperoleh.
 
-Sarkopenia (kehilangan massa dan kekuatan otot pada usia lanjut) dipakai sebagai salah satu kriteria penegakan diagnosis oleh kelompok kerja Asia (AWGS 2019) dengan **kekuatan cengkeram genggam sebagai parameter utama**, karena pengukurannya murah dan bisa dilakukan tanpa pencitraan. Ambang yang dipakai AWGS 2019 untuk kekuatan genggam pria dan wanita **wajib dikutip dari dokumen aslinya** `[verifikasi]` — saya tidak menuliskan angkanya karena belum membacanya di sesi ini.
+### 2.1b Judul alternatif jika pembimbing menuntut nuansa klinis
 
-Masalah operasionalnya bukan pada konsep, melainkan pada **alat ukurnya**:
+4. **Rancang Bangun Instrumen Ukur Kekuatan Genggam Terkalibrasi untuk Menunjang Penetapan Ambang Batas Sarkopenia Populasi Indonesia: Studi Karakterisasi Galat dan Kesepakatan Alat**
 
-1. **Dinamometer genggam digital yang dipakai dalam penelitian klinis berharga jutaan rupiah** dan jumlahnya terbatas di puskesmas. Akibatnya skrining rutin di posyandu umumnya tidak dilakukan.
-2. **Alternatif "murah" (hand grip spring/dial) tidak punya bukti kalibrasi** dan resolusinya kasar, sehingga tidak dapat dipakai untuk membandingkan hasil antar-pemeriksaan atau antar-kader.
-3. **Tidak ada jejak pengukuran.** Hasil dicatat di kertas, sehingga tren penurunan kekuatan pada individu yang sama tidak terlihat.
+### 2.2 Akar permasalahan — disusun berlapis
 
-Yang membuat ini **layak jadi TA (bukan hanya PKM)**: alat ini punya *ground truth* yang keras. Load cell dapat dikalibrasi dengan beban mati bersertifikat (anak timbangan kelas M1/M2), dan hasilnya dapat diuji ulang (test-retest) serta dibandingkan terhadap alat referensi. Artinya klaim "akurat" bisa **dibuktikan atau digugurkan**, bukan sekadar dideskripsikan.
+Premis awal saya sebelumnya ("harganya mahal") ternyata **terlalu dangkal**. Setelah menelusuri datanya, akar masalahnya lebih tajam dan justru membuka celah penelitian yang nyata.
 
-### 2.3 Kesulitan teknis yang nyata (jangan dianggap sepele)
+**Lapis 1 — Angkanya besar dan sudah diukur di Indonesia.**
+Analisis sekunder data Survei Longitudinal Indonesia (ILAS) 2023 terhadap 1.598 lansia berusia 60 tahun ke atas yang **memiliki pengukuran kekuatan genggam yang sah** menemukan **51,1% mengalami "possible sarcopenia"** memakai ambang AWGS 2019. Penulisnya secara eksplisit merekomendasikan **integrasi pengukuran kekuatan genggam rutin** ke layanan kesehatan masyarakat dan keperawatan komunitas. Sumber: Halilintar & Pujiyanto, *Belitung Nursing Journal*, 2026, DOI `10.33546/bnj.4368`.
 
-| Kesulitan | Mengapa sulit | Cara menanganinya |
+**Lapis 2 — Ambang batasnya sedang diperdebatkan di Indonesia.**
+Studi multisentris Indonesia (Setiati dkk., *Frontiers in Medicine*, 2025, DOI `10.3389/fmed.2025.1536848`) menyusun ambang **khusus Indonesia** dari data orang sehat usia 20–39 tahun dan mendapat angka **21,15 kg (pria) dan 14,34 kg (wanita)** — jauh di bawah ambang AWGS 2019 sebesar **28 kg (pria) dan 18 kg (wanita)**. Alasan mereka menyusun ambang baru: ambang AWGS 2019 menghasilkan prevalensi "possible sarcopenia" yang **tidak wajar tingginya**. Dua studi Indonesia lain juga melaporkan angka tinggi (45,5% pada studi multisentris di *Annals of Geriatric Medicine and Research*, DOI `10.4235/agmr.24.0144`; 41,4% pada pasien diabetes di puskesmas, *Folia Medica*, DOI `10.3897/folmed.68.e184141`).
+
+**Lapis 3 — Perdebatan itu tidak bisa diselesaikan tanpa alat ukur yang dapat dipercaya.**
+Inilah inti sesungguhnya. Jika ambang batas sedang dipertanyakan (28/18 kg vs 21,15/14,34 kg), maka **setiap angka pembanding hanya bermakna bila diukur dengan alat yang terkalibrasi dan hasilnya dapat dibandingkan antar-alat dan antar-lokasi.** Kenyataannya:
+
+- Dua dinamometer digital yang sama-sama dipakai dalam penelitian dapat berbeda jauh. GripAble menghasilkan bacaan rata-rata **63,3% dari nilai Jamar**, dengan selisih rata-rata **9,44 kg** (DOI `10.1177/17589983251322537`). Selisih 9,44 kg itu **lebih besar daripada selisih dua ambang batas yang sedang diperdebatkan** (28 vs 21,15 kg beda 6,85 kg). Artinya: perbedaan alat bisa lebih besar daripada perbedaan teori yang ingin diuji.
+- Dinamometer Camry EH101 terhadap Jamar: korelasi 0,82 dan 0,81 dengan **kesepakatan yang hanya moderat dan ada pencilan** (DOI `10.22540/jfsf-11-101`). Pada subjek lain korelasinya tinggi (0,97–0,99, DOI `10.1016/j.jham.2025.100291`) — menunjukkan kesepakatan antar-alat **tidak stabil**.
+- Alat dengan lingkar pegangan lebih kecil **dan tanpa lebar genggam yang dapat disetel** (K-Force) memiliki **kesepakatan absolut yang tidak stabil** dan bacaan lebih rendah daripada Jamar Plus+; ukuran tangan menurunkan reliabilitasnya (DOI `10.1177/17589983251347238`).
+- Lebar pegangan memang mengubah hasil: pada studi pegangan pistol, rentang pegangan **4–7 cm memengaruhi gaya genggam maksimal dan submaksimal** (DOI `10.1177/001872089303500311`).
+- Bahkan protokol pengukuran ikut menentukan: pada tinjauan sistematis pengukuran pada penyandang Down syndrome, **semakin rinci posisi tubuh, lengan, siku, dan pergelangan yang dikendalikan, semakin tinggi nilai yang tercatat** (DOI `10.1080/07853890.2025.2453077`).
+
+**Lapis 4 — Akibat praktis di lapangan.**
+Rekomendasi "ukur genggaman secara rutin" berbenturan dengan kenyataan: dinamometer riset berharga jutaan dan langka, alat mekanis murah tidak punya bukti kalibrasi, dan hasilnya dicatat di kertas sehingga tidak ada jejak. Konsekuensinya, data yang dipakai untuk memperdebatkan ambang batas Indonesia **berasal dari alat dan protokol yang tidak seragam**.
+
+**Kesimpulan akar masalah (satu paragraf):**
+> Persoalannya bukan sekadar "alatnya mahal", melainkan bahwa **Indonesia sedang merevisi ambang batas sarkopenia, tetapi belum punya alat ukur murah yang terkalibrasi dan dapat dibandingkan untuk menghasilkan data pembanding yang sah.** Selisih antar-alat (hingga 9,44 kg) lebih besar daripada selisih antar-ambang yang diperdebatkan. Karena itu, pekerjaan yang benar bukan menambah satu alat murah lagi, melainkan **menghasilkan alat murah yang galatnya terkarakterisasi, dapat dikalibrasi ulang di lapangan, dan hasilnya dapat dibandingkan dengan alat referensi** — sehingga ia dapat dipakai sebagai instrumen pengumpulan data, bukan sekadar mainan.
+
+### 2.3 Dari mana datanya — tabel sumber
+
+| Klaim | Angka | Sumber | Status |
+|---|---|---|---|
+| Ambang genggaman AWGS 2019 | <28 kg pria, <18 kg wanita; kategori "possible sarcopenia" untuk layanan primer | Chen dkk., *JAMDA*, 2020, DOI `10.1016/j.jamda.2019.12.012` | Nilai diperoleh dari rekam Europe PMC; **PDF primer belum dibaca** `[verifikasi]` |
+| Prevalensi possible sarcopenia Indonesia | 51,1% dari 1.598 lansia (ILAS 2023) | Halilintar & Pujiyanto, *Belitung Nursing Journal*, 2026, DOI `10.33546/bnj.4368`, PMC13122478 | Terverifikasi dari abstrak |
+| Ambang khusus Indonesia | 21,15 kg pria / 14,34 kg wanita | Setiati dkk., *Frontiers in Medicine*, 2025, DOI `10.3389/fmed.2025.1536848`, PMC12311804 | Terverifikasi dari abstrak |
+| Prevalensi lain di Indonesia | 45,5% (multisentris); 41,4% (puskesmas, DM) | DOI `10.4235/agmr.24.0144`; DOI `10.3897/folmed.68.e184141` | Terverifikasi dari abstrak |
+| Selisih antar-alat | GripAble = 63,3% Jamar; beda rata-rata 9,44 kg | DOI `10.1177/17589983251322537`, PMC11909645 | Terverifikasi dari abstrak |
+| Kesepakatan antar-alat tidak stabil | r = 0,82/0,81 (Camry vs Jamar, moderat, ada pencilan) | DOI `10.22540/jfsf-11-101`, PMC13223535 | Terverifikasi dari abstrak |
+| Tanpa lebar genggam dapat disetel → reliabilitas turun | K-Force: kesepakatan absolut tidak stabil, bacaan lebih rendah | DOI `10.1177/17589983251347238`, PMC12158969 | Terverifikasi dari abstrak |
+| Lebar pegangan mengubah gaya | Rentang 4–7 cm memengaruhi gaya maksimal & submaksimal | *Human Factors*, 1993, DOI `10.1177/001872089303500311` | Terverifikasi dari abstrak |
+| Rincian protokol menaikkan nilai tercatat | Semakin rinci posisi dikendalikan → nilai lebih tinggi | DOI `10.1080/07853890.2025.2453077`, PMC11755743 | Terverifikasi dari abstrak |
+| Reliabilitas test-retest alat digital | ICC 0,96 (95% CI 0,94–0,98) | DOI `10.1016/j.jesf.2026.200476`, PMC13127334 | Terverifikasi dari abstrak |
+
+**Catatan metodologis jujur:** nilai ambang AWGS (28/18 kg) saya peroleh dari **rekam indeks Europe PMC**, bukan dari PDF aslinya (beberapa sumber langsung mengembalikan 403/404). Nilai itu konsisten dengan ringkasan beberapa artikel lain, tetapi **tetap wajib dicek ke dokumen primer** sebelum masuk proposal. Sisanya berasal dari abstrak yang benar-benar terbaca.
+
+### 2.4 Kesulitan teknis yang nyata (diperbarui dengan bukti)
+
+| Kesulitan | Bukti bahwa ini nyata | Cara menanganinya |
 |---|---|---|
-| **Desain pegangan (handle)** | Kekuatan genggam bergantung pada jarak pegangan (handle span). Jika jarak pegangan berbeda dari alat referensi, angka tidak bisa dibandingkan sama sekali | Handle span harus **dapat disetel** dan dilaporkan; ikuti jarak yang dipakai pada protokol referensi `[verifikasi]` |
-| **Kelurusan beban** | Kalau gaya tidak tegak lurus terhadap sumbu load cell, timbul komponen momen dan pembacaan bias | Mekanik satu sumbu + panduan posisi lengan; uji dengan beban mati pada beberapa sudut untuk mengukur galat |
-| **Drift dan creep load cell** | Load cell murah mengalami drift suhu dan creep saat dibebani lama | Zero-tracking saat idle; pembacaan diambil pada puncak singkat (<5 s), bukan beban kontinu |
-| **Penskalaan HX711** | HX711 punya noise dan gain terbatas; tanpa filter, angka bergetar | Rata-rata bergerak + laju sampel tetap; kalibrasi dua titik (nol dan beban referensi) |
-| **Definisi "kekuatan genggam"** | Puncak maksimum vs rata-rata 3 detik memberi angka berbeda | Tetapkan operasionalisasi di metode (mis. puncak maksimum dari 3 percobaan) dan **jangan mengubahnya** di tengah penelitian |
-| **Etika subjek manusia** | Penelitian melibatkan lansia | Wajib izin komite etik + informed consent; ini bukan formalitas |
+| **Lebar pegangan (handle span)** | Rentang 4–7 cm mengubah gaya genggam maksimal & submaksimal (DOI `10.1177/001872089303500311`); alat tanpa lebar dapat disetel punya kesepakatan absolut tidak stabil (DOI `10.1177/17589983251347238`) | Handle **dapat disetel**, posisinya **dicatat dan dilaporkan** di setiap pengukuran; kalibrasi pada lebih dari satu posisi |
+| **Ukuran tangan subjek** | Ukuran tangan menurunkan reliabilitas dan menggeser bacaan (DOI `10.1177/17589983251347238`) | Laporkan panjang/lebar tangan; sediakan minimal 3 posisi pegangan; jangan memaksa satu posisi untuk semua |
+| **Protokol posisi tubuh** | Rincian posisi tubuh/lengan/siku/pergelangan menaikkan nilai tercatat (DOI `10.1080/07853890.2025.2453077`) | Protokol tetap (duduk, siku 90°, pergelangan netral), ditulis verbatim di metode, tidak diubah |
+| **Kesepakatan antar-alat** | GripAble hanya 63,3% Jamar, beda 9,44 kg; Camry r=0,82 dengan pencilan | Uji kesepakatan (Bland–Altman), **bukan hanya korelasi**; laporkan bias sistematis dan batas kesepakatan |
+| **Kelurusan beban** | Momen lentur membuat bacaan bias | Mekanik satu sumbu; uji beban mati pada beberapa sudut untuk mengukur galat |
+| **Drift dan creep load cell** | Load cell murah drift terhadap suhu, creep saat dibebani | Zero-tracking saat idle; ambil puncak singkat (<5 s), bukan beban kontinu |
+| **Penskalaan HX711** | Noise dan gain terbatas | Rata-rata bergerak, laju sampel tetap, kalibrasi dua titik |
+| **Definisi "kekuatan genggam"** | Puncak vs rata-rata 3 detik memberi angka berbeda | Tetapkan satu operasionalisasi (mis. puncak maksimum dari 3 percobaan) dan jangan diubah |
+| **Etika subjek manusia** | Melibatkan lansia | Izin komite etik + informed consent; bukan formalitas |
 
-### 2.4 Abstrak (siap pakai, 1 paragraf, ~230 kata)
+### 2.5 Abstrak (siap pakai, ~250 kata)
 
-> Sarkopenia merupakan kondisi penurunan massa dan kekuatan otot yang meningkatkan risiko jatuh, hilangnya kemandirian, dan beban biaya perawatan pada lansia, serta telah diadopsi sebagai kriteria diagnosis oleh kelompok kerja Asia (AWGS 2019) dengan kekuatan cengkeram genggam sebagai salah satu parameter utamanya. Namun skrining rutin di layanan primer terkendala oleh harga dinamometer genggam digital yang tinggi dan keterbatasan jumlah alat, sehingga pengukuran umumnya tidak dilakukan atau dilakukan dengan alat mekanis tanpa bukti kalibrasi. Penelitian ini merancang bangun dinamometer genggam digital berbiaya rendah berbasis load cell dan modul penguat HX711 dengan mikrokontroler, dilengkapi penyimpanan hasil dan antarmuka pelaporan sederhana untuk kader. Rancangan mencakup pegangan yang dapat disetel untuk mengendalikan pengaruh jarak pegangan terhadap pembacaan. Validasi dilakukan dalam dua tahap: (1) kalibrasi statis menggunakan beban mati bersertifikat pada beberapa titik ukur untuk menetapkan linearitas, histeresis, dan galat; (2) uji reliabilitas test-retest pada subjek lansia untuk menetapkan koefisien reliabilitas. Kinerja alat dibandingkan terhadap dinamometer referensi yang tersedia di fasilitas kesehatan mitra. Luaran yang ditargetkan adalah prototipe terkalibrasi beserta prosedur kalibrasi yang dapat direplikasi dan laporan karakterisasi galat, bukan klaim diagnostik. Penelitian dibatasi pada pengukuran kekuatan genggam dan tidak menegakkan diagnosis sarkopenia.
+> Sarkopenia, yaitu penurunan massa dan kekuatan otot terkait usia, meningkatkan risiko jatuh, hilangnya kemandirian, dan beban biaya perawatan pada lansia. Kelompok kerja Asia (AWGS 2019) menetapkan kekuatan cengkeram genggam di bawah 28 kg pada pria dan 18 kg pada wanita sebagai penanda kekuatan otot rendah, dan kategori "possible sarcopenia" dirancang khusus untuk layanan primer dan komunitas. Di Indonesia, analisis data Survei Longitudinal Indonesia 2023 pada 1.598 lansia melaporkan 51,1% mengalami possible sarcopenia, sehingga pengukuran genggaman rutin direkomendasikan. Namun ambang batas tersebut sedang ditinjau: studi multisentris Indonesia mengusulkan ambang 21,15 kg untuk pria dan 14,34 kg untuk wanita karena ambang AWGS dinilai menghasilkan prevalensi yang tidak wajar. Perdebatan ini tidak dapat diselesaikan tanpa alat ukur yang terkalibrasi, sebab studi antar-alat melaporkan perbedaan bacaan hingga 9,44 kg, lebih besar daripada selisih antar-ambang yang diperdebatkan, dan alat tanpa lebar genggam yang dapat disetel menunjukkan kesepakatan absolut yang tidak stabil. Penelitian ini merancang bangun dinamometer genggam digital berbiaya rendah berbasis load cell dan modul HX711 dengan pegangan yang dapat disetel dan posisinya tercatat otomatis. Validasi dilakukan melalui kalibrasi statis dengan beban mati bersertifikat pada beberapa titik dan beberapa posisi pegangan untuk menetapkan linearitas, histeresis, dan galat; uji reliabilitas test-retest; serta analisis kesepakatan terhadap dinamometer referensi menggunakan Bland–Altman. Luaran yang ditargetkan adalah prototipe terkarakterisasi, prosedur kalibrasi lapangan yang dapat direplikasi, dan laporan galat serta batas kesepakatan. Penelitian dibatasi pada pengukuran kekuatan genggam dan tidak menegakkan diagnosis sarkopenia.
 
-### 2.5 RAB (estimasi, wajib dicek ulang)
+### 2.6 Versi bahasa mudah dipahami (untuk presentasi / awam)
+
+> **Masalahnya begini.** Dokter punya patokan: kalau kekuatan genggam lansia di bawah 28 kg (pria) atau 18 kg (wanita), itu tanda ototnya lemah. Tapi ketika patokan ini dipakai di Indonesia, hasilnya hampir separuh lansia (51,1%) dianggap berisiko. Banyak peneliti Indonesia merasa angka itu terlalu tinggi, lalu membuat patokan sendiri: 21,15 kg dan 14,34 kg.
+>
+> **Kenapa ini jadi masalah besar?** Karena untuk memutuskan patokan mana yang benar, orang harus membandingkan hasil pengukuran dari banyak tempat. Masalahnya, alat yang berbeda memberi angka yang berbeda. Ada alat yang hasilnya cuma 63% dari alat standar — selisihnya 9,44 kg. Selisih alat itu **lebih besar** daripada selisih dua patokan yang sedang diperdebatkan. Jadi bisa jadi yang diperdebatkan sebenarnya bukan tubuh lansia, tapi alat ukurnya.
+>
+> **Yang akan saya buat.** Alat genggam murah (sekitar 1,2 juta) yang: (1) bisa dikalibrasi sendiri pakai anak timbangan, (2) peganganinya bisa diatur karena besar tangan orang beda-beda, dan (3) mencatat angka beserta posisi pegangan dan waktunya, bukan ditulis tangan.
+>
+> **Kenapa ini skripsi, bukan cuma bikin alat.** Karena yang saya buktikan bukan "alatnya menyala", tapi **seberapa salah alat ini** — dan apakah kesalahannya cukup kecil untuk dipakai mengambil keputusan. Itu pertanyaan yang bisa dijawab dengan angka, dan bisa gagal dengan jujur.
+
+### 2.7 RAB (estimasi, wajib dicek ulang)
 
 | Komponen | Fungsi | Estimasi |
 |---|---|---|
@@ -82,22 +142,47 @@ Yang membuat ini **layak jadi TA (bukan hanya PKM)**: alat ini punya *ground tru
 
 Sisa ± Rp 1,7 juta dari plafon Rp 3 juta — cukup untuk cadangan komponen rusak dan penggantian load cell.
 
-### 2.6 Referensi (semua perlu diverifikasi)
+### 2.8 Referensi (status diverifikasi atau belum, dinyatakan jujur)
 
-- AWGS 2019 — *Asian Working Group for Sarcopenia consensus update* (ambang kekuatan genggam) `[verifikasi]`
-- EWGSOP2 — konsensus Eropa sarkopenia `[verifikasi]`
-- American Society of Hand Therapists — posisi standar pengukuran kekuatan genggam `[verifikasi]`
-- Prinsip kalibrasi beban mati / ketertelusuran metrologi (beban kelas M1/M2) `[verifikasi]`
-- Datasheet HX711 dan load cell pabrikan (untuk noise, drift, dan spesifikasi mekanik)
-- Pedoman pelayanan posyandu / skrining lansia (untuk konteks lokasi) `[verifikasi]`
+**Sudah terbaca abstraknya di sesi ini (Europe PMC):**
 
-### 2.7 Esensi
+1. Chen LK dkk. *Asian Working Group for Sarcopenia: 2019 Consensus Update on Sarcopenia Diagnosis and Treatment.* JAMDA, 2020. DOI `10.1016/j.jamda.2019.12.012`. — Ambang genggam 28 kg/18 kg; kategori "possible sarcopenia". **Nilai dari rekam indeks, PDF primer belum dibaca** `[verifikasi]`.
+2. Halilintar VD, Pujiyanto. *Unseen burden: Prevalence and determinants of possible sarcopenia in Indonesian older adults.* Belitung Nursing Journal, 2026. DOI `10.33546/bnj.4368`. PMC13122478. — 51,1% dari 1.598 lansia ILAS 2023.
+3. Setiati S dkk. *Indonesian optimal sarcopenia cutoff values of calf circumference, muscle strength, and physical performance.* Frontiers in Medicine, 2025. DOI `10.3389/fmed.2025.1536848`. PMC12311804. — Ambang Indonesia 21,15 kg / 14,34 kg.
+4. *Co-occurrence of Frailty, Possible Sarcopenia, and Malnutrition in Community-Dwelling Older Outpatients.* Annals of Geriatric Medicine and Research, 2025. DOI `10.4235/agmr.24.0144`. PMC12010745. — 45,5% possible sarcopenia.
+5. *Calf and mid-upper arm circumference as screening tools for sarcopenia in elderly diabetics.* Folia Medica, 2026. DOI `10.3897/folmed.68.e184141`. — 41,4% di puskesmas.
+6. *Establishing the reliability and validity for GripAble.* Hand Therapy, 2025. DOI `10.1177/17589983251322537`. PMC11909645. — 63,3% dari Jamar, beda 9,44 kg.
+7. *Validation of a Low-Cost Handheld Dynamometer Against a Standard Device … in Cirrhosis.* J Frailty Sarcopenia Falls, 2026. DOI `10.22540/jfsf-11-101`. PMC13223535. — Camry vs Jamar r=0,82/0,81, kesepakatan moderat.
+8. *Reliability and validity of Camry dynamometer … in healthy Indian adults.* J Hand Microsurg, 2025. DOI `10.1016/j.jham.2025.100291`. PMC12206103. — r=0,97/0,99.
+9. *Hand Size Reduces the Reliability of K-Force Grip Dynamometer.* Hand Therapy, 2026. DOI `10.1177/17589983251347238`. PMC12158969. — tanpa lebar dapat disetel → kesepakatan absolut tidak stabil.
+10. *Pistol grip power tool handle and trigger size effects on grip exertions.* Human Factors, 1993. DOI `10.1177/001872089303500311`. — lebar pegangan 4–7 cm memengaruhi gaya.
+11. *Handgrip strength measurement protocols in individuals with Down syndrome.* Annals of Medicine, 2025. DOI `10.1080/07853890.2025.2453077`. PMC11755743. — rincian protokol menaikkan nilai tercatat.
+12. *Test-retest reliability of handgrip muscle function among Australian rules football athletes.* J Exerc Sci Fit, 2026. DOI `10.1016/j.jesf.2026.200476`. PMC13127334. — ICC 0,96 (0,94–0,98).
 
-**Satu kalimat:** membuat alat ukur yang sudah terbukti penting tetapi terlalu mahal untuk dipakai rutin, lalu membuktikan bahwa versi murahnya tetap dapat dipercaya.
+**Belum diperoleh / belum terverifikasi:**
 
-**Kekuatan:** ground truth keras, biaya paling rendah dari kelima kandidat, mudah diulang, dan hasilnya bisa dipresentasikan sebagai grafik kalibrasi — sangat visual di depan penguji.
+- **EWGSOP2** — konsensus Eropa; belum berhasil diakses `[verifikasi]`.
+- **Bland–Altman (1986, *The Lancet*)** — metode analisis kesepakatan yang dipakai di §2.5. Metode ini dikenal umum, tetapi **artikel aslinya belum saya buka di sesi ini**; kutip dari dokumen primer saat menulis bab metode `[verifikasi]`.
+- **Protokol ASHT** (posisi standar pengukuran genggam) — pencarian tidak menemukan dokumen primer; **jangan mengutip angka posisi dari ingatan**.
+- **Teks lengkap PDF** dari referensi 1–12 — yang terbaca adalah rekam indeks/abstrak.
+- Pedoman posyandu / skrining lansia Kemenkes — belum diperoleh `[verifikasi]`.
+- Datasheet HX711 dan load cell pabrikan — perlu diunduh sendiri (spesifikasi noise/drift).
 
-**Kelemahan:** novelty rendah (banyak yang pernah membuat). Nilai TA terletak pada **karakterisasi galat dan validasi**, bukan pada alatnya. Kalau Anda hanya membuat alat tanpa kalibrasi dan tanpa studi reliabilitas, ini akan dinilai sebagai tugas praktikum, bukan skripsi.
+### 2.9 Esensi
+
+**Satu kalimat:** Indonesia sedang memperdebatkan batas "otot lemah", tetapi belum yakin alat ukurnya sendiri tidak lebih meleset daripada selisih yang diperdebatkan — penelitian ini membuat alat murah yang **galatnya diketahui**, agar perdebatan itu bisa dijawab dengan data.
+
+**Kenapa ini bukan sekadar "bikin alat murah":** karena pembeda yang dijual bukan harga, melainkan **karakterisasi galat + prosedur kalibrasi lapangan + analisis kesepakatan (Bland–Altman)**, pada alat yang lebar pegangannya dapat disetel dan tercatat. Itu yang tidak diberikan produk murah di pasaran.
+
+**Kekuatan:** ground truth keras; ada angka Indonesia yang bisa dikutip; ada celah nyata (ambang sedang direvisi); biaya paling rendah dari kelima kandidat.
+
+**Kelemahan:** novelty alat rendah — nilai TA seluruhnya bergantung pada kualitas validasi. Butuh izin etik dan subjek lansia. Tanpa Bland–Altman dan tanpa karakterisasi galat, ini akan dinilai tugas praktikum.
+
+### 2.10 Yang akan menggugurkan ide ini
+
+- Tidak ada akses subjek lansia / izin etik tidak keluar → validasi reliabilitas tidak bisa dijalankan.
+- Tidak ada dinamometer referensi **dan** pembimbing menuntut uji kesepakatan → turunkan klaim menjadi kalibrasi statis saja, atau ganti judul.
+- Pembimbing menolak novelty rendah → pindah ke `IDEA-070` atau `IDEA-071`.
 
 ---
 

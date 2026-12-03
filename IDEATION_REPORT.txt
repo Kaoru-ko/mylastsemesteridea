@@ -383,11 +383,11 @@ Tanggal    : 2026-12-03
   Bukti   : [Iterasi 0 - EVALUATING]: Tes 4 sebagian terpenuhi — spasi kanal 1/6/11 (25 MHz, okupansi DSSS 22 MHz) dan sifat kanal 5 GHz yang bersebelahan tanpa tumpang tindih sudah dibaca dari sumber; FSPL dihitung sendiri (2.437 GHz, 1 m ~ 40,2 dB). Tes 2: risiko SOLUTION_FAILURE tinggi karena aplikasi gratis sudah memberi RSSI; pembeda wajib pada estimasi POSISI dengan error terukur, bukan pada tampilan spektrum.
   Syarat  : (1) AP pengganggu dengan posisi diketahui sebagai ground truth; (2) antena direksional dengan pola radiasi terdokumentasi; (3) lahan uji dengan denah terukur; (4) kriteria lulus: error lokalisasi dalam meter, bukan klaim 'akurat'.
 
-[IDEA-068] (Kesehatan / Geriatri) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: AWGS 2019 (ambang grip, verifikasi); EWGSOP2 (verifikasi); kalibrasi beban mati M1/M2
-  Judul   : Rancang Bangun Dinamometer Genggam Digital Terkalibrasi Beban Mati untuk Skrining Massal Sarkopenia pada Lansia di Posyandu
-  Konteks : Dinamometer genggam klinis berharga jutaan dan langka di layanan primer, sehingga skrining sarkopenia rutin tidak berjalan; alat mekanis murah tanpa bukti kalibrasi tidak dapat dibandingkan antar-pemeriksaan.
-  Bukti   : [Iterasi 0 - DRAFT]: Kandidat TA dari pola pkmKC.txt (SPORTIFY baris 12; instrumen lab terjangkau baris 13). Estimasi komponen Rp 1,26 jt. Validasi: kalibrasi beban mati + test-retest. Belum dievaluasi 4 Tes.
-  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; teks AWGS 2019 diperoleh; anak timbangan kelas M1/M2 tersedia.
+[IDEA-068] (Kesehatan / Geriatri) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: AWGS 2019 (Chen 2020, JAMDA); Setiati 2025 (Front Med); Halilintar 2026 (Belitung Nurs J)
+  Judul   : Rancang Bangun Dinamometer Genggam Digital dengan Lebar Pegangan yang Dapat Disetel dan Karakterisasi Galat untuk Pengukuran Kekuatan Cengkeram pada Lansia Indonesia
+  Konteks : Akar masalah bukan sekadar harga alat, melainkan Indonesia sedang merevisi ambang batas sarkopenia (28/18 kg AWGS vs 21,15/14,34 kg usulan Indonesia) sementara selisih antar-alat ukur dilaporkan 9,44 kg - lebih besar daripada selisih antar-ambang. Belum ada alat murah yang galatnya terkarakterisasi dan lebar pegangannya dapat disetel.
+  Bukti   : [Iterasi 0 - DRAFT + DATA]: Data diperoleh dari abstrak Europe PMC: prevalensi possible sarcopenia Indonesia 51,1% (n=1.598, ILAS 2023, DOI 10.33546/bnj.4368); ambang Indonesia 21,15/14,34 kg (DOI 10.3389/fmed.2025.1536848); GripAble = 63,3% Jamar, beda 9,44 kg (DOI 10.1177/17589983251322537); lebar pegangan 4-7 cm mengubah gaya (DOI 10.1177/001872089303500311). Estimasi komponen Rp 1,26 jt. Belum dievaluasi 4 Tes.
+  Syarat  : Menunggu 4 Tes Kegagalan. Prasyarat: izin komite etik + akses subjek lansia; PDF primer AWGS 2019 dan protokol ASHT diperoleh; dinamometer referensi tersedia untuk Bland-Altman; anak timbangan kelas M1/M2 tersedia.
 
 [IDEA-069] (Kesehatan / Fungsi Paru) - Status: DRAFT | Iterasi: 0/3 | Sync: SYNCED | Ref: ATS/ERS Standardisation of Spirometry (verifikasi); kalibrasi volumetrik syringe
   Judul   : Rancang Bangun Spirometer Portabel Berbasis Sensor Tekanan Diferensial untuk Pengukuran FEV1, FVC, dan Rasio FEV1/FVC dengan Validasi Volumetrik
